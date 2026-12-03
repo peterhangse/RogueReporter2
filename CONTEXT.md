@@ -4,7 +4,8 @@
 om undersökande journalistik. **Inte samma genre som RogueReporter** (som är ett
 konspirationspussel): här är striden "intervjuer" i turordning, med kortlek, karta
 och relics. Byggd med Phaser 3 + Vite + **JavaScript**. Live:
-https://the-scoop-game.web.app — UI-språk: **svenska**.
+https://the-scoop-game.web.app — UI-språk: **svenska** (helt översatt dec 2026: kort,
+reliker, förbrukningsvaror, händelser, statusar och alla scentexter).
 
 ## Teknik (verifierat)
 
@@ -61,6 +62,13 @@ https://the-scoop-game.web.app — UI-språk: **svenska**.
   statusar: flustered (+50% pressure), rattled, cornered, contradicted, guarded, pr-spin m.fl.
 - Progressionsmeta: korthantering (cap 40), uppgraderingar (REFINE), relics,
   Press Passes € shop, full heal mellan akter.
+
+## Ordlista (svenska i spelet)
+
+Pressure = Tryck, Rapport = Förtroende, Focus = Fokus, Credibility = Trovärdighet,
+Composure = Fattning, Press Passes = Presskort, Exhaust = förbrukas. Korttyper och
+nyckelord översätts i `src/sv.js`; statusnamn och -beskrivningar i
+`StatusManager.STATUS_DEFS` (`statusName(id)`). Interna id:n är oförändrade på engelska.
 
 ## Regler och gotchas
 

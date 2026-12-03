@@ -15,20 +15,20 @@ export default class GameOverScene extends Phaser.Scene {
     const M = isMobile();
     const yOff = M ? 120 : 0;
 
-    this.add.text(SIZES.W / 2, 100 + yOff, '💀 DISCREDITED', {
+    this.add.text(SIZES.W / 2, 100 + yOff, '💀 MISSKREDITERAD', {
       fontFamily: 'Playfair Display', fontSize: M ? '36px' : '42px', color: COLORS.RED, fontStyle: 'bold'
     }).setOrigin(0.5);
 
-    this.add.text(SIZES.W / 2, 160 + yOff, '"Sources dried up. The editor killed the story."', {
+    this.add.text(SIZES.W / 2, 160 + yOff, '"Källorna sinade. Redaktören stoppade storyn."', {
       fontFamily: 'Lora', fontSize: '14px', color: '#C0B898', fontStyle: 'italic',
       wordWrap: { width: SIZES.W - 60 }, align: 'center'
     }).setOrigin(0.5);
 
     // Stats
     const stats = [
-      `Reached: Act ${run.act}, Floor ${run.floor}`,
-      `Deck: ${run.deck.length} cards`,
-      `Relics: ${run.relics.length}`,
+      `Nådde: akt ${run.act}, våning ${run.floor}`,
+      `Kortlek: ${run.deck.length} kort`,
+      `Reliker: ${run.relics.length}`,
     ];
     stats.forEach((s, i) => {
       this.add.text(SIZES.W / 2, 230 + yOff + i * 28, s, {
@@ -37,13 +37,13 @@ export default class GameOverScene extends Phaser.Scene {
     });
 
     this.time.delayedCall(1000, () => {
-      this._makeButton(SIZES.W / 2, SIZES.H - 100, 'TRY AGAIN', COLORS.DARK_RED, COLORS.RED, () => {
+      this._makeButton(SIZES.W / 2, SIZES.H - 100, 'FÖRSÖK IGEN', COLORS.DARK_RED, COLORS.RED, () => {
         RunState.clearSave();
         RunState.fresh();
         this.scene.start('MenuScene');
       });
 
-      this._makeButton(SIZES.W / 2, SIZES.H - 50, 'MAIN MENU', '#1A1A1A', '#555', () => {
+      this._makeButton(SIZES.W / 2, SIZES.H - 50, 'HUVUDMENY', '#1A1A1A', '#555', () => {
         RunState.clearSave();
         this.scene.start('MenuScene');
       });

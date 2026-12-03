@@ -30,7 +30,7 @@ const RunState = {
       pressPasses: 99,
       deck: STARTER_DECK.map(c => ({ ...c })),
       relics: [{ id: 'branschrykte', name: 'Branschrykte', icon: '📰',
-        description: 'Heal 6 Credibility after each interview.',
+        description: 'Läk 6 Trovärdighet efter varje intervju.',
         hook: 'onInterviewWin', effect: { type: 'heal', value: 6 } }],
       consumables: [],
       currentMap: null,

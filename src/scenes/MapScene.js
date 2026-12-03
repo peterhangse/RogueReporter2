@@ -30,7 +30,7 @@ export default class MapScene extends Phaser.Scene {
 
     // Act label
     const actNames = ['', 'Lokalpressen', 'Regionalnytt', 'Riksmedia'];
-    this.add.text(SIZES.W / 2, 12, `ACT ${run.act}: ${actNames[run.act]}`, {
+    this.add.text(SIZES.W / 2, 12, `AKT ${run.act}: ${actNames[run.act]}`, {
       fontFamily: 'Playfair Display', fontSize: M ? '18px' : '16px', color: COLORS.YELLOW, fontStyle: 'bold'
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(101);
 
@@ -48,7 +48,7 @@ export default class MapScene extends Phaser.Scene {
     this.add.text(SIZES.W - 10, 12, `📇 ${run.deck.length}`, {
       fontFamily: 'Share Tech Mono', fontSize: M ? '14px' : '13px', color: COLORS.PAPER
     }).setOrigin(1, 0).setScrollFactor(0).setDepth(101);
-    this.add.text(SIZES.W / 2, M ? 34 : 32, `Floor ${run.floor}/${map.rows}`, {
+    this.add.text(SIZES.W / 2, M ? 34 : 32, `Våning ${run.floor}/${map.rows}`, {
       fontFamily: 'Share Tech Mono', fontSize: M ? '11px' : '10px', color: '#666'
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(101);
 
@@ -163,13 +163,13 @@ export default class MapScene extends Phaser.Scene {
 
         // Hover tooltip describing node type
         const nodeDescs = {
-          INTERVIEW: 'Standard card combat.\nDefeat the subject to progress.',
-          ELITE: 'Tough encounter.\nHigher reward + a relic.',
-          BOSS: 'Act boss fight.\nMust defeat to advance.',
-          REST: 'Heal 30% HP or\nupgrade a card.',
-          SHOP: 'Buy cards, relics,\nor remove a card.',
-          TREASURE: 'Free relic from\nthe leaked documents.',
-          UNKNOWN: 'Random event with\nmultiple-choice outcomes.',
+          INTERVIEW: 'Vanlig intervju.\nKnäck personen för att gå vidare.',
+          ELITE: 'Tuff intervju.\nStörre belöning + en relik.',
+          BOSS: 'Aktens boss.\nMåste knäckas för att gå vidare.',
+          REST: 'Läk 30 % Trovärdighet\neller uppgradera ett kort.',
+          SHOP: 'Köp kort och reliker\neller ta bort ett kort.',
+          TREASURE: 'Gratis relik ur\nde läckta dokumenten.',
+          UNKNOWN: 'Slumpad händelse\ndär du väljer utgång.',
         };
         const desc = nodeDescs[node.type] || nt.label;
         zone.on('pointerover', () => {
@@ -214,7 +214,7 @@ export default class MapScene extends Phaser.Scene {
 
     // Scroll indicator arrows
     if (camH > SIZES.H) {
-      const scrollHint = this.add.text(SIZES.W / 2, SIZES.H - 12, M ? '▼ swipe ▼' : '▼ scroll ▼', {
+      const scrollHint = this.add.text(SIZES.W / 2, SIZES.H - 12, M ? '▼ svep ▼' : '▼ scrolla ▼', {
         fontFamily: 'Share Tech Mono', fontSize: M ? '12px' : '10px', color: '#555'
       }).setOrigin(0.5).setScrollFactor(0).setDepth(100);
       this.tweens.add({ targets: scrollHint, alpha: 0.2, duration: 1200, yoyo: true, repeat: -1 });

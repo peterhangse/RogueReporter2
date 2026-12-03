@@ -101,11 +101,11 @@ export const BALANCE = {
 };
 
 export const NODE_TYPES = {
-  INTERVIEW:  { icon: '🎙️', label: 'Interview',     color: COLORS.GREEN },
-  ELITE:      { icon: '😠', label: 'Hostile',        color: COLORS.RED },
-  BOSS:       { icon: '🏛️', label: 'The Big Subject', color: COLORS.YELLOW },
-  REST:       { icon: '🏢', label: 'Newsroom',       color: COLORS.GREEN },
-  SHOP:       { icon: '🕵️', label: 'The Fixer',      color: COLORS.MONEY },
-  TREASURE:   { icon: '📁', label: 'Leaked Doc',     color: COLORS.BLUE },
-  UNKNOWN:    { icon: '📞', label: 'Anonymous Tip',   color: COLORS.PURPLE },
+  INTERVIEW:  { icon: '🎙️', label: 'Intervju',      color: COLORS.GREEN },
+  ELITE:      { icon: '😠', label: 'Fientlig',       color: COLORS.RED },
+  BOSS:       { icon: '🏛️', label: 'Huvudpersonen', color: COLORS.YELLOW },
+  REST:       { icon: '🏢', label: 'Redaktionen',    color: COLORS.GREEN },
+  SHOP:       { icon: '🕵️', label: 'Fixaren',        color: COLORS.MONEY },
+  TREASURE:   { icon: '📁', label: 'Läckt dokument', color: COLORS.BLUE },
+  UNKNOWN:    { icon: '📞', label: 'Anonymt tips',   color: COLORS.PURPLE },
 };

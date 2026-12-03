@@ -20,7 +20,7 @@ const IntentAI = {
     const moves = def.moves || [];
 
     if (moves.length === 0) {
-      return { type: 'ATTACK', value: 6, icon: '🎤', label: 'Pressure 6' };
+      return { type: 'ATTACK', value: 6, icon: '🎤', label: 'Tryck 6' };
     }
 
     let chosen;
@@ -100,7 +100,7 @@ const IntentAI = {
     // Pick from phase moves
     const moves = currentPhase.moves || [];
     if (moves.length === 0) {
-      return { type: 'ATTACK', value: 10, icon: '🎤', label: 'Pressure 10' };
+      return { type: 'ATTACK', value: 10, icon: '🎤', label: 'Tryck 10' };
     }
 
     const chosen = this._weightedPick(subject, moves);

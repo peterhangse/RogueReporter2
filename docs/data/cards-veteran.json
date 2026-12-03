@@ -1,396 +1,1094 @@
 [
   {
     "id": "routine-question",
-    "name": "Routine Question",
+    "name": "Rutinfråga",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "starter",
-    "effects": [{ "type": "pressure", "value": 6 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 6
+      }
+    ],
     "keywords": [],
-    "description": "Deal 6 Pressure.",
-    "upgrade": { "name": "Routine Question+", "effects": [{ "type": "pressure", "value": 9 }], "description": "Deal 9 Pressure." }
+    "description": "Ge 6 Tryck.",
+    "upgrade": {
+      "name": "Rutinfråga+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 9
+        }
+      ],
+      "description": "Ge 9 Tryck."
+    }
   },
   {
     "id": "active-listening",
-    "name": "Active Listening",
+    "name": "Aktivt lyssnande",
     "type": "rapport",
     "focusCost": 1,
     "rarity": "starter",
-    "effects": [{ "type": "rapport", "value": 8 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 8
+      }
+    ],
     "keywords": [],
-    "description": "Gain 8 Rapport.",
-    "upgrade": { "name": "Active Listening+", "effects": [{ "type": "rapport", "value": 11 }], "description": "Gain 11 Rapport." }
+    "description": "Få 8 Förtroende.",
+    "upgrade": {
+      "name": "Aktivt lyssnande+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 11
+        }
+      ],
+      "description": "Få 11 Förtroende."
+    }
   },
   {
     "id": "confidence-boost",
-    "name": "Confidence Boost",
+    "name": "Självförtroende",
     "type": "angle",
     "focusCost": 1,
     "rarity": "starter",
-    "effects": [{ "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 2 }],
+    "effects": [
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "on-a-roll",
+        "stacks": 2
+      }
+    ],
     "keywords": [],
-    "description": "Gain 2 On a Roll.",
-    "upgrade": { "name": "Confidence Boost+", "effects": [{ "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 3 }], "description": "Gain 3 On a Roll." }
+    "description": "Få 2 I farten.",
+    "upgrade": {
+      "name": "Självförtroende+",
+      "effects": [
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "on-a-roll",
+          "stacks": 3
+        }
+      ],
+      "description": "Få 3 I farten."
+    }
   },
   {
     "id": "follow-up",
-    "name": "Follow-Up",
+    "name": "Följdfråga",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "pressure", "value": 8 }, { "type": "draw", "value": 1 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 8
+      },
+      {
+        "type": "draw",
+        "value": 1
+      }
+    ],
     "keywords": [],
-    "description": "Deal 8 Pressure. Draw 1.",
-    "upgrade": { "name": "Follow-Up+", "effects": [{ "type": "pressure", "value": 11 }, { "type": "draw", "value": 1 }], "description": "Deal 11 Pressure. Draw 1." }
+    "description": "Ge 8 Tryck. Dra 1.",
+    "upgrade": {
+      "name": "Följdfråga+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 11
+        },
+        {
+          "type": "draw",
+          "value": 1
+        }
+      ],
+      "description": "Ge 11 Tryck. Dra 1."
+    }
   },
   {
     "id": "gotcha",
-    "name": "Gotcha!",
+    "name": "Avslöjad!",
     "type": "pressure",
     "focusCost": 2,
     "rarity": "common",
-    "effects": [{ "type": "pressure", "value": 14 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 14
+      }
+    ],
     "keywords": [],
-    "description": "Deal 14 Pressure.",
-    "upgrade": { "name": "Gotcha!+", "effects": [{ "type": "pressure", "value": 18 }], "description": "Deal 18 Pressure." }
+    "description": "Ge 14 Tryck.",
+    "upgrade": {
+      "name": "Avslöjad!+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 18
+        }
+      ],
+      "description": "Ge 18 Tryck."
+    }
   },
   {
     "id": "leaked-doc",
-    "name": "Leaked Document",
+    "name": "Läckt dokument",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "uncommon",
-    "effects": [{ "type": "pressure", "value": 10 }, { "type": "apply-status", "target": "enemy", "status": "flustered", "stacks": 1 }],
-    "keywords": ["exhaust"],
-    "description": "Deal 10 Pressure. Apply 1 Flustered. Exhaust.",
-    "upgrade": { "name": "Leaked Document+", "effects": [{ "type": "pressure", "value": 13 }, { "type": "apply-status", "target": "enemy", "status": "flustered", "stacks": 2 }], "description": "Deal 13 Pressure. Apply 2 Flustered. Exhaust." }
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 10
+      },
+      {
+        "type": "apply-status",
+        "target": "enemy",
+        "status": "flustered",
+        "stacks": 1
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Ge 10 Tryck. Ge 1 Stressad. Förbrukas.",
+    "upgrade": {
+      "name": "Läckt dokument+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 13
+        },
+        {
+          "type": "apply-status",
+          "target": "enemy",
+          "status": "flustered",
+          "stacks": 2
+        }
+      ],
+      "description": "Ge 13 Tryck. Ge 2 Stressad. Förbrukas."
+    }
   },
   {
     "id": "smoking-gun",
-    "name": "Smoking Gun",
+    "name": "Rykande pistol",
     "type": "pressure",
     "focusCost": 3,
     "rarity": "rare",
-    "effects": [{ "type": "pressure", "value": 28 }],
-    "keywords": ["exhaust"],
-    "description": "Deal 28 Pressure. Exhaust.",
-    "upgrade": { "name": "Smoking Gun+", "effects": [{ "type": "pressure", "value": 36 }], "description": "Deal 36 Pressure. Exhaust." }
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 28
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Ge 28 Tryck. Förbrukas.",
+    "upgrade": {
+      "name": "Rykande pistol+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 36
+        }
+      ],
+      "description": "Ge 36 Tryck. Förbrukas."
+    }
   },
   {
     "id": "awkward-silence",
-    "name": "Awkward Silence",
+    "name": "Pinsam tystnad",
     "type": "pressure",
     "focusCost": 0,
     "rarity": "common",
-    "effects": [{ "type": "pressure", "value": 4 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 4
+      }
+    ],
     "keywords": [],
-    "description": "Deal 4 Pressure.",
-    "upgrade": { "name": "Awkward Silence+", "effects": [{ "type": "pressure", "value": 7 }], "description": "Deal 7 Pressure." }
+    "description": "Ge 4 Tryck.",
+    "upgrade": {
+      "name": "Pinsam tystnad+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 7
+        }
+      ],
+      "description": "Ge 7 Tryck."
+    }
   },
   {
     "id": "ambush-question",
-    "name": "Ambush Question",
+    "name": "Bakhållsfråga",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "uncommon",
-    "effects": [{ "type": "pressure", "value": 5, "hits": 3 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 5,
+        "hits": 3
+      }
+    ],
     "keywords": [],
-    "description": "Deal 5 Pressure 3 times.",
-    "upgrade": { "name": "Ambush Question+", "effects": [{ "type": "pressure", "value": 6, "hits": 3 }], "description": "Deal 6 Pressure 3 times." }
+    "description": "Ge 5 Tryck 3 gånger.",
+    "upgrade": {
+      "name": "Bakhållsfråga+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 6,
+          "hits": 3
+        }
+      ],
+      "description": "Ge 6 Tryck 3 gånger."
+    }
   },
   {
     "id": "rapid-fire",
-    "name": "Rapid Fire",
+    "name": "Snabbfrågor",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "pressure", "value": 3, "hits": 4 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 3,
+        "hits": 4
+      }
+    ],
     "keywords": [],
-    "description": "Deal 3 Pressure 4 times.",
-    "upgrade": { "name": "Rapid Fire+", "effects": [{ "type": "pressure", "value": 3, "hits": 5 }], "description": "Deal 3 Pressure 5 times." }
+    "description": "Ge 3 Tryck 4 gånger.",
+    "upgrade": {
+      "name": "Snabbfrågor+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 3,
+          "hits": 5
+        }
+      ],
+      "description": "Ge 3 Tryck 5 gånger."
+    }
   },
   {
     "id": "full-focus",
-    "name": "Full Focus",
+    "name": "Fullt fokus",
     "type": "pressure",
     "focusCost": 0,
     "rarity": "rare",
-    "effects": [{ "type": "pressure", "value": 7 }],
-    "keywords": ["x-cost"],
-    "description": "Deal 7 Pressure × Focus spent.",
-    "upgrade": { "name": "Full Focus+", "effects": [{ "type": "pressure", "value": 10 }], "description": "Deal 10 Pressure × Focus spent." }
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 7
+      }
+    ],
+    "keywords": [
+      "x-cost"
+    ],
+    "description": "Ge 7 Tryck × använt Fokus.",
+    "upgrade": {
+      "name": "Fullt fokus+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 10
+        }
+      ],
+      "description": "Ge 10 Tryck × använt Fokus."
+    }
   },
   {
     "id": "confrontation",
-    "name": "Confrontation",
+    "name": "Konfrontation",
     "type": "pressure",
     "focusCost": 2,
     "rarity": "uncommon",
-    "effects": [{ "type": "pressure", "value": 12 }, { "type": "apply-status", "target": "enemy", "status": "rattled", "stacks": 1 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 12
+      },
+      {
+        "type": "apply-status",
+        "target": "enemy",
+        "status": "rattled",
+        "stacks": 1
+      }
+    ],
     "keywords": [],
-    "description": "Deal 12 Pressure. Apply 1 Rattled.",
-    "upgrade": { "name": "Confrontation+", "effects": [{ "type": "pressure", "value": 16 }, { "type": "apply-status", "target": "enemy", "status": "rattled", "stacks": 2 }], "description": "Deal 16 Pressure. Apply 2 Rattled." }
+    "description": "Ge 12 Tryck. Ge 1 Skakad.",
+    "upgrade": {
+      "name": "Konfrontation+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 16
+        },
+        {
+          "type": "apply-status",
+          "target": "enemy",
+          "status": "rattled",
+          "stacks": 2
+        }
+      ],
+      "description": "Ge 16 Tryck. Ge 2 Skakad."
+    }
   },
   {
     "id": "insider-tips",
-    "name": "Insider Tips",
+    "name": "Insidertips",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "pressure", "value": 6 }, { "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 1 }],
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 6
+      },
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "on-a-roll",
+        "stacks": 1
+      }
+    ],
     "keywords": [],
-    "description": "Deal 6 Pressure. Gain 1 On a Roll.",
-    "upgrade": { "name": "Insider Tips+", "effects": [{ "type": "pressure", "value": 8 }, { "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 2 }], "description": "Deal 8 Pressure. Gain 2 On a Roll." }
+    "description": "Ge 6 Tryck. Få 1 I farten.",
+    "upgrade": {
+      "name": "Insidertips+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 8
+        },
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "on-a-roll",
+          "stacks": 2
+        }
+      ],
+      "description": "Ge 8 Tryck. Få 2 I farten."
+    }
   },
   {
     "id": "printed-evidence",
-    "name": "Printed Evidence",
+    "name": "Tryckta bevis",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "uncommon",
-    "effects": [{ "type": "pressure-all", "value": 8 }],
+    "effects": [
+      {
+        "type": "pressure-all",
+        "value": 8
+      }
+    ],
     "keywords": [],
-    "description": "Deal 8 Pressure to ALL subjects.",
-    "upgrade": { "name": "Printed Evidence+", "effects": [{ "type": "pressure-all", "value": 11 }], "description": "Deal 11 Pressure to ALL subjects." }
+    "description": "Ge 8 Tryck till ALLA.",
+    "upgrade": {
+      "name": "Tryckta bevis+",
+      "effects": [
+        {
+          "type": "pressure-all",
+          "value": 11
+        }
+      ],
+      "description": "Ge 11 Tryck till ALLA."
+    }
   },
   {
     "id": "grave-digging",
-    "name": "Grave Digging",
+    "name": "Gräva i det förflutna",
     "type": "pressure",
     "focusCost": 2,
     "rarity": "uncommon",
-    "effects": [{ "type": "pressure", "value": 10 }, { "type": "apply-status", "target": "enemy", "status": "cornered", "stacks": 2 }],
-    "keywords": ["exhaust"],
-    "description": "Deal 10 Pressure. Apply 2 Cornered. Exhaust.",
-    "upgrade": { "name": "Grave Digging+", "effects": [{ "type": "pressure", "value": 14 }, { "type": "apply-status", "target": "enemy", "status": "cornered", "stacks": 3 }], "description": "Deal 14 Pressure. Apply 3 Cornered. Exhaust." }
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 10
+      },
+      {
+        "type": "apply-status",
+        "target": "enemy",
+        "status": "cornered",
+        "stacks": 2
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Ge 10 Tryck. Ge 2 Trängd. Förbrukas.",
+    "upgrade": {
+      "name": "Gräva i det förflutna+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 14
+        },
+        {
+          "type": "apply-status",
+          "target": "enemy",
+          "status": "cornered",
+          "stacks": 3
+        }
+      ],
+      "description": "Ge 14 Tryck. Ge 3 Trängd. Förbrukas."
+    }
   },
   {
     "id": "flattery",
-    "name": "Flattery",
+    "name": "Smicker",
     "type": "rapport",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "rapport", "value": 12 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 12
+      }
+    ],
     "keywords": [],
-    "description": "Gain 12 Rapport.",
-    "upgrade": { "name": "Flattery+", "effects": [{ "type": "rapport", "value": 16 }], "description": "Gain 16 Rapport." }
+    "description": "Få 12 Förtroende.",
+    "upgrade": {
+      "name": "Smicker+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 16
+        }
+      ],
+      "description": "Få 16 Förtroende."
+    }
   },
   {
     "id": "deep-background",
-    "name": "Deep Background",
+    "name": "Djup bakgrund",
     "type": "rapport",
     "focusCost": 2,
     "rarity": "uncommon",
-    "effects": [{ "type": "rapport", "value": 15 }, { "type": "draw", "value": 1 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 15
+      },
+      {
+        "type": "draw",
+        "value": 1
+      }
+    ],
     "keywords": [],
-    "description": "Gain 15 Rapport. Draw 1.",
-    "upgrade": { "name": "Deep Background+", "effects": [{ "type": "rapport", "value": 20 }, { "type": "draw", "value": 2 }], "description": "Gain 20 Rapport. Draw 2." }
+    "description": "Få 15 Förtroende. Dra 1.",
+    "upgrade": {
+      "name": "Djup bakgrund+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 20
+        },
+        {
+          "type": "draw",
+          "value": 2
+        }
+      ],
+      "description": "Få 20 Förtroende. Dra 2."
+    }
   },
   {
     "id": "change-subject",
-    "name": "Change Subject",
+    "name": "Byt ämne",
     "type": "rapport",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "rapport", "value": 6 }, { "type": "draw", "value": 2 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 6
+      },
+      {
+        "type": "draw",
+        "value": 2
+      }
+    ],
     "keywords": [],
-    "description": "Gain 6 Rapport. Draw 2.",
-    "upgrade": { "name": "Change Subject+", "effects": [{ "type": "rapport", "value": 9 }, { "type": "draw", "value": 2 }], "description": "Gain 9 Rapport. Draw 2." }
+    "description": "Få 6 Förtroende. Dra 2.",
+    "upgrade": {
+      "name": "Byt ämne+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 9
+        },
+        {
+          "type": "draw",
+          "value": 2
+        }
+      ],
+      "description": "Få 9 Förtroende. Dra 2."
+    }
   },
   {
     "id": "name-drop",
-    "name": "Name Drop",
+    "name": "Namedropping",
     "type": "rapport",
     "focusCost": 1,
     "rarity": "uncommon",
-    "effects": [{ "type": "rapport", "value": 10 }, { "type": "apply-status", "target": "self", "status": "thick-skin", "stacks": 2 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 10
+      },
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "thick-skin",
+        "stacks": 2
+      }
+    ],
     "keywords": [],
-    "description": "Gain 10 Rapport. Gain 2 Thick Skin.",
-    "upgrade": { "name": "Name Drop+", "effects": [{ "type": "rapport", "value": 14 }, { "type": "apply-status", "target": "self", "status": "thick-skin", "stacks": 3 }], "description": "Gain 14 Rapport. Gain 3 Thick Skin." }
+    "description": "Få 10 Förtroende. Få 2 Tjockt skinn.",
+    "upgrade": {
+      "name": "Namedropping+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 14
+        },
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "thick-skin",
+          "stacks": 3
+        }
+      ],
+      "description": "Få 14 Förtroende. Få 3 Tjockt skinn."
+    }
   },
   {
     "id": "soft-opener",
-    "name": "Soft Opener",
+    "name": "Mjuk inledning",
     "type": "rapport",
     "focusCost": 0,
     "rarity": "common",
-    "effects": [{ "type": "rapport", "value": 5 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 5
+      }
+    ],
     "keywords": [],
-    "description": "Gain 5 Rapport.",
-    "upgrade": { "name": "Soft Opener+", "effects": [{ "type": "rapport", "value": 8 }], "description": "Gain 8 Rapport." }
+    "description": "Få 5 Förtroende.",
+    "upgrade": {
+      "name": "Mjuk inledning+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 8
+        }
+      ],
+      "description": "Få 8 Förtroende."
+    }
   },
   {
     "id": "stall-tactic",
-    "name": "Stall Tactic",
+    "name": "Förhalning",
     "type": "rapport",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "rapport", "value": 8 }, { "type": "apply-status", "target": "enemy", "status": "rattled", "stacks": 1 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 8
+      },
+      {
+        "type": "apply-status",
+        "target": "enemy",
+        "status": "rattled",
+        "stacks": 1
+      }
+    ],
     "keywords": [],
-    "description": "Gain 8 Rapport. Apply 1 Rattled.",
-    "upgrade": { "name": "Stall Tactic+", "effects": [{ "type": "rapport", "value": 12 }, { "type": "apply-status", "target": "enemy", "status": "rattled", "stacks": 1 }], "description": "Gain 12 Rapport. Apply 1 Rattled." }
+    "description": "Få 8 Förtroende. Ge 1 Skakad.",
+    "upgrade": {
+      "name": "Förhalning+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 12
+        },
+        {
+          "type": "apply-status",
+          "target": "enemy",
+          "status": "rattled",
+          "stacks": 1
+        }
+      ],
+      "description": "Få 12 Förtroende. Ge 1 Skakad."
+    }
   },
   {
     "id": "source-protection",
-    "name": "Source Protection",
+    "name": "Källskydd",
     "type": "rapport",
     "focusCost": 2,
     "rarity": "uncommon",
-    "effects": [{ "type": "rapport", "value": 18 }, { "type": "apply-status", "target": "self", "status": "press-shield", "stacks": 1 }],
-    "keywords": ["exhaust"],
-    "description": "Gain 18 Rapport. Gain 1 Press Shield. Exhaust.",
-    "upgrade": { "name": "Source Protection+", "effects": [{ "type": "rapport", "value": 24 }, { "type": "apply-status", "target": "self", "status": "press-shield", "stacks": 2 }], "description": "Gain 24 Rapport. Gain 2 Press Shield. Exhaust." }
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 18
+      },
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "press-shield",
+        "stacks": 1
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Få 18 Förtroende. Få 1 Pressköld. Förbrukas.",
+    "upgrade": {
+      "name": "Källskydd+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 24
+        },
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "press-shield",
+          "stacks": 2
+        }
+      ],
+      "description": "Få 24 Förtroende. Få 2 Pressköld. Förbrukas."
+    }
   },
   {
     "id": "empathy",
-    "name": "Empathy",
+    "name": "Empati",
     "type": "rapport",
     "focusCost": 1,
     "rarity": "uncommon",
-    "effects": [{ "type": "rapport", "value": 6 }, { "type": "heal", "value": 4 }],
-    "keywords": ["exhaust"],
-    "description": "Gain 6 Rapport. Heal 4. Exhaust.",
-    "upgrade": { "name": "Empathy+", "effects": [{ "type": "rapport", "value": 10 }, { "type": "heal", "value": 6 }], "description": "Gain 10 Rapport. Heal 6. Exhaust." }
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 6
+      },
+      {
+        "type": "heal",
+        "value": 4
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Få 6 Förtroende. Läk 4. Förbrukas.",
+    "upgrade": {
+      "name": "Empati+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 10
+        },
+        {
+          "type": "heal",
+          "value": 6
+        }
+      ],
+      "description": "Få 10 Förtroende. Läk 6. Förbrukas."
+    }
   },
   {
     "id": "rephrase",
-    "name": "Rephrase",
+    "name": "Omformulera",
     "type": "rapport",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "rapport", "value": 7 }, { "type": "draw", "value": 1 }],
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 7
+      },
+      {
+        "type": "draw",
+        "value": 1
+      }
+    ],
     "keywords": [],
-    "description": "Gain 7 Rapport. Draw 1.",
-    "upgrade": { "name": "Rephrase+", "effects": [{ "type": "rapport", "value": 10 }, { "type": "draw", "value": 1 }], "description": "Gain 10 Rapport. Draw 1." }
+    "description": "Få 7 Förtroende. Dra 1.",
+    "upgrade": {
+      "name": "Omformulera+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 10
+        },
+        {
+          "type": "draw",
+          "value": 1
+        }
+      ],
+      "description": "Få 10 Förtroende. Dra 1."
+    }
   },
   {
     "id": "notebook-check",
-    "name": "Notebook Check",
+    "name": "Kolla blocket",
     "type": "rapport",
     "focusCost": 0,
     "rarity": "rare",
-    "effects": [{ "type": "draw", "value": 3 }],
-    "keywords": ["exhaust"],
-    "description": "Draw 3 cards. Exhaust.",
-    "upgrade": { "name": "Notebook Check+", "effects": [{ "type": "draw", "value": 4 }], "description": "Draw 4 cards. Exhaust." }
+    "effects": [
+      {
+        "type": "draw",
+        "value": 3
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Dra 3 kort. Förbrukas.",
+    "upgrade": {
+      "name": "Kolla blocket+",
+      "effects": [
+        {
+          "type": "draw",
+          "value": 4
+        }
+      ],
+      "description": "Dra 4 kort. Förbrukas."
+    }
   },
   {
     "id": "human-interest",
-    "name": "Human Interest",
+    "name": "Mänskligt öde",
     "type": "angle",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "apply-status", "target": "self", "status": "thick-skin", "stacks": 3 }],
+    "effects": [
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "thick-skin",
+        "stacks": 3
+      }
+    ],
     "keywords": [],
-    "description": "Gain 3 Thick Skin.",
-    "upgrade": { "name": "Human Interest+", "effects": [{ "type": "apply-status", "target": "self", "status": "thick-skin", "stacks": 5 }], "description": "Gain 5 Thick Skin." }
+    "description": "Få 3 Tjockt skinn.",
+    "upgrade": {
+      "name": "Mänskligt öde+",
+      "effects": [
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "thick-skin",
+          "stacks": 5
+        }
+      ],
+      "description": "Få 5 Tjockt skinn."
+    }
   },
   {
     "id": "conspiracy-thread",
-    "name": "Conspiracy Thread",
+    "name": "Konspirationstråd",
     "type": "angle",
     "focusCost": 2,
     "rarity": "uncommon",
-    "effects": [{ "type": "apply-status", "target": "enemy", "status": "contradicted", "stacks": 4 }],
+    "effects": [
+      {
+        "type": "apply-status",
+        "target": "enemy",
+        "status": "contradicted",
+        "stacks": 4
+      }
+    ],
     "keywords": [],
-    "description": "Apply 4 Contradicted.",
-    "upgrade": { "name": "Conspiracy Thread+", "effects": [{ "type": "apply-status", "target": "enemy", "status": "contradicted", "stacks": 6 }], "description": "Apply 6 Contradicted." }
+    "description": "Ge 4 Motsägelse.",
+    "upgrade": {
+      "name": "Konspirationstråd+",
+      "effects": [
+        {
+          "type": "apply-status",
+          "target": "enemy",
+          "status": "contradicted",
+          "stacks": 6
+        }
+      ],
+      "description": "Ge 6 Motsägelse."
+    }
   },
   {
     "id": "recording-device",
-    "name": "Recording Device",
+    "name": "Bandspelare",
     "type": "angle",
     "focusCost": 1,
     "rarity": "common",
-    "effects": [{ "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 3 }],
+    "effects": [
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "on-a-roll",
+        "stacks": 3
+      }
+    ],
     "keywords": [],
-    "description": "Gain 3 On a Roll.",
-    "upgrade": { "name": "Recording Device+", "effects": [{ "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 4 }], "description": "Gain 4 On a Roll." }
+    "description": "Få 3 I farten.",
+    "upgrade": {
+      "name": "Bandspelare+",
+      "effects": [
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "on-a-roll",
+          "stacks": 4
+        }
+      ],
+      "description": "Få 4 I farten."
+    }
   },
   {
     "id": "deadline-pressure",
-    "name": "Deadline Pressure",
+    "name": "Deadlinepress",
     "type": "angle",
     "focusCost": 2,
     "rarity": "uncommon",
-    "effects": [{ "type": "apply-status", "target": "self", "status": "persistent-narrative", "stacks": 3 }],
+    "effects": [
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "persistent-narrative",
+        "stacks": 3
+      }
+    ],
     "keywords": [],
-    "description": "Gain 3 Persistent Narrative (deal 3 Pressure to ALL at end of turn).",
-    "upgrade": { "name": "Deadline Pressure+", "effects": [{ "type": "apply-status", "target": "self", "status": "persistent-narrative", "stacks": 5 }], "description": "Gain 5 Persistent Narrative." }
+    "description": "Få 3 Ihärdig berättelse (3 Tryck till ALLA vid turens slut).",
+    "upgrade": {
+      "name": "Deadlinepress+",
+      "effects": [
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "persistent-narrative",
+          "stacks": 5
+        }
+      ],
+      "description": "Få 5 Ihärdig berättelse."
+    }
   },
   {
     "id": "scoop-instinct",
-    "name": "Scoop Instinct",
+    "name": "Scoopinstinkt",
     "type": "angle",
     "focusCost": 1,
     "rarity": "rare",
-    "effects": [{ "type": "apply-status", "target": "self", "status": "adrenaline", "stacks": 2 }, { "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 1 }],
+    "effects": [
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "adrenaline",
+        "stacks": 2
+      },
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "on-a-roll",
+        "stacks": 1
+      }
+    ],
     "keywords": [],
-    "description": "Gain 2 Adrenaline. Gain 1 On a Roll.",
-    "upgrade": { "name": "Scoop Instinct+", "effects": [{ "type": "apply-status", "target": "self", "status": "adrenaline", "stacks": 3 }, { "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 2 }], "description": "Gain 3 Adrenaline. Gain 2 On a Roll." }
+    "description": "Få 2 Adrenalin. Få 1 I farten.",
+    "upgrade": {
+      "name": "Scoopinstinkt+",
+      "effects": [
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "adrenaline",
+          "stacks": 3
+        },
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "on-a-roll",
+          "stacks": 2
+        }
+      ],
+      "description": "Få 3 Adrenalin. Få 2 I farten."
+    }
   },
   {
     "id": "press-conference",
-    "name": "Press Conference",
+    "name": "Presskonferens",
     "type": "angle",
     "focusCost": 3,
     "rarity": "rare",
-    "effects": [{ "type": "apply-status-all", "status": "flustered", "stacks": 2 }, { "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 2 }],
-    "keywords": ["exhaust"],
-    "description": "Apply 2 Flustered to ALL. Gain 2 On a Roll. Exhaust.",
-    "upgrade": { "name": "Press Conference+", "effects": [{ "type": "apply-status-all", "status": "flustered", "stacks": 3 }, { "type": "apply-status", "target": "self", "status": "on-a-roll", "stacks": 3 }], "description": "Apply 3 Flustered to ALL. Gain 3 On a Roll. Exhaust." }
+    "effects": [
+      {
+        "type": "apply-status-all",
+        "status": "flustered",
+        "stacks": 2
+      },
+      {
+        "type": "apply-status",
+        "target": "self",
+        "status": "on-a-roll",
+        "stacks": 2
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Ge 2 Stressad till ALLA. Få 2 I farten. Förbrukas.",
+    "upgrade": {
+      "name": "Presskonferens+",
+      "effects": [
+        {
+          "type": "apply-status-all",
+          "status": "flustered",
+          "stacks": 3
+        },
+        {
+          "type": "apply-status",
+          "target": "self",
+          "status": "on-a-roll",
+          "stacks": 3
+        }
+      ],
+      "description": "Ge 3 Stressad till ALLA. Få 3 I farten. Förbrukas."
+    }
   },
   {
     "id": "spin",
-    "name": "Spin",
+    "name": "Spinn",
     "type": "spin",
     "focusCost": 0,
     "rarity": "status",
     "effects": [],
-    "keywords": ["ethereal"],
-    "description": "Unplayable. Clogs your hand. Ethereal."
+    "keywords": [
+      "ethereal"
+    ],
+    "description": "Ospelbar. Täpper till handen. Flyktig."
   },
   {
     "id": "lawsuit",
-    "name": "Lawsuit",
+    "name": "Stämning",
     "type": "lawsuit",
     "focusCost": 0,
     "rarity": "curse",
     "effects": [],
     "keywords": [],
-    "description": "Unplayable. Permanently in your deck."
+    "description": "Ospelbar. Stannar i leken."
   },
   {
     "id": "off-the-record",
-    "name": "Off the Record",
+    "name": "Utanför protokollet",
     "type": "pressure",
     "focusCost": 1,
     "rarity": "uncommon",
-    "effects": [{ "type": "pressure", "value": 10 }, { "type": "draw", "value": 2 }],
-    "keywords": ["exhaust"],
-    "description": "Deal 10 Pressure. Draw 2. Exhaust.",
-    "upgrade": { "name": "Off the Record+", "effects": [{ "type": "pressure", "value": 14 }, { "type": "draw", "value": 2 }], "description": "Deal 14 Pressure. Draw 2. Exhaust." }
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 10
+      },
+      {
+        "type": "draw",
+        "value": 2
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Ge 10 Tryck. Dra 2. Förbrukas.",
+    "upgrade": {
+      "name": "Utanför protokollet+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 14
+        },
+        {
+          "type": "draw",
+          "value": 2
+        }
+      ],
+      "description": "Ge 14 Tryck. Dra 2. Förbrukas."
+    }
   },
   {
     "id": "anonymous-source",
-    "name": "Anonymous Source",
+    "name": "Anonym källa",
     "type": "pressure",
     "focusCost": 2,
     "rarity": "uncommon",
-    "effects": [{ "type": "pressure", "value": 10 }, { "type": "apply-status", "target": "enemy", "status": "off-message", "stacks": 1 }],
-    "keywords": ["exhaust"],
-    "description": "Deal 10 Pressure. Apply 1 Off Message. Exhaust.",
-    "upgrade": { "name": "Anonymous Source+", "effects": [{ "type": "pressure", "value": 14 }, { "type": "apply-status", "target": "enemy", "status": "off-message", "stacks": 2 }], "description": "Deal 14 Pressure. Apply 2 Off Message. Exhaust." }
+    "effects": [
+      {
+        "type": "pressure",
+        "value": 10
+      },
+      {
+        "type": "apply-status",
+        "target": "enemy",
+        "status": "off-message",
+        "stacks": 1
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Ge 10 Tryck. Ge 1 Ur kurs. Förbrukas.",
+    "upgrade": {
+      "name": "Anonym källa+",
+      "effects": [
+        {
+          "type": "pressure",
+          "value": 14
+        },
+        {
+          "type": "apply-status",
+          "target": "enemy",
+          "status": "off-message",
+          "stacks": 2
+        }
+      ],
+      "description": "Ge 14 Tryck. Ge 2 Ur kurs. Förbrukas."
+    }
   },
   {
     "id": "iron-will",
-    "name": "Iron Will",
+    "name": "Järnvilja",
     "type": "rapport",
     "focusCost": 2,
     "rarity": "rare",
-    "effects": [{ "type": "rapport", "value": 30 }],
-    "keywords": ["exhaust"],
-    "description": "Gain 30 Rapport. Exhaust.",
-    "upgrade": { "name": "Iron Will+", "effects": [{ "type": "rapport", "value": 40 }], "description": "Gain 40 Rapport. Exhaust." }
+    "effects": [
+      {
+        "type": "rapport",
+        "value": 30
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "description": "Få 30 Förtroende. Förbrukas.",
+    "upgrade": {
+      "name": "Järnvilja+",
+      "effects": [
+        {
+          "type": "rapport",
+          "value": 40
+        }
+      ],
+      "description": "Få 40 Förtroende. Förbrukas."
+    }
   }
 ]

@@ -15,26 +15,26 @@ export default class VictoryScene extends Phaser.Scene {
     const M = isMobile();
     const yOff = M ? 100 : 0;
 
-    this.add.text(SIZES.W / 2, 80 + yOff, '📰 FRONT PAGE', {
+    this.add.text(SIZES.W / 2, 80 + yOff, '📰 FÖRSTASIDAN', {
       fontFamily: 'Playfair Display', fontSize: M ? '40px' : '48px', color: COLORS.YELLOW, fontStyle: 'bold'
     }).setOrigin(0.5);
 
-    this.add.text(SIZES.W / 2, 140 + yOff, 'EXCLUSIVE: Corruption Exposed — City in Shock', {
+    this.add.text(SIZES.W / 2, 140 + yOff, 'EXKLUSIVT: Korruptionen avslöjad — staden i chock', {
       fontFamily: 'Playfair Display', fontSize: M ? '16px' : '18px', color: COLORS.PAPER, fontStyle: 'bold',
       wordWrap: { width: SIZES.W - 40 }, align: 'center'
     }).setOrigin(0.5);
 
-    this.add.text(SIZES.W / 2, 190 + yOff, '"A veteran reporter broke the biggest scandal this city has ever seen."', {
+    this.add.text(SIZES.W / 2, 190 + yOff, '"En rutinerad reporter avslöjade stadens största skandal genom tiderna."', {
       fontFamily: 'Lora', fontSize: '13px', color: '#C0B898', fontStyle: 'italic',
       wordWrap: { width: SIZES.W - 60 }, align: 'center'
     }).setOrigin(0.5);
 
     // Stats
     const stats = [
-      `❤️ Credibility: ${run.credibility}/${run.maxCredibility}`,
-      `📇 Deck: ${run.deck.length} cards`,
-      `🏆 Relics: ${run.relics.length}`,
-      `💰 Press Passes: ${run.pressPasses}`,
+      `❤️ Trovärdighet: ${run.credibility}/${run.maxCredibility}`,
+      `📇 Kortlek: ${run.deck.length} kort`,
+      `🏆 Reliker: ${run.relics.length}`,
+      `💰 Presskort: ${run.pressPasses}`,
     ];
     stats.forEach((s, i) => {
       this.add.text(SIZES.W / 2, 260 + yOff + i * 28, s, {
@@ -44,7 +44,7 @@ export default class VictoryScene extends Phaser.Scene {
 
     // Relic showcase
     if (run.relics.length > 0) {
-      this.add.text(SIZES.W / 2, 385 + yOff, 'Your Press Kit:', {
+      this.add.text(SIZES.W / 2, 385 + yOff, 'Din utrustning:', {
         fontFamily: 'Share Tech Mono', fontSize: '11px', color: '#888'
       }).setOrigin(0.5);
       const relicStartX = SIZES.W / 2 - (run.relics.length - 1) * 18;
@@ -61,7 +61,7 @@ export default class VictoryScene extends Phaser.Scene {
 
     // Buttons
     this.time.delayedCall(1500, () => {
-      this._makeButton(SIZES.W / 2, SIZES.H - 80, 'NEW INVESTIGATION', COLORS.DARK_GREEN, COLORS.GREEN, () => {
+      this._makeButton(SIZES.W / 2, SIZES.H - 80, 'NY UTREDNING', COLORS.DARK_GREEN, COLORS.GREEN, () => {
         RunState.clearSave();
         RunState.fresh();
         this.scene.start('MenuScene');

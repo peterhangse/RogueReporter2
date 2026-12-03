@@ -178,7 +178,7 @@ export default class CombatState {
 
       // Check Off Message (cannot attack)
       if (intent.type === 'ATTACK' && s.statuses.has('off-message')) {
-        actions.push({ subject: s, type: 'BLOCKED', label: 'Off Message!' });
+        actions.push({ subject: s, type: 'BLOCKED', label: 'Ur kurs!' });
         s.currentIntent = null;
         continue;
       }

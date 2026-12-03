@@ -2,24 +2,36 @@
   {
     "id": "nervose-praktikanten-event",
     "name": "Den nervöse praktikanten",
-    "text": "A nervous intern approaches you in the parking lot. 'I have documents, but if anyone finds out...' They clutch a folder to their chest, eyes darting left and right.",
+    "text": "En nervös praktikant kommer fram till dig på parkeringen. 'Jag har dokument, men om någon får veta...' Hen kramar en mapp mot bröstet och blicken far åt alla håll.",
     "choices": [
       {
-        "label": "Take the documents (risky but rewarding)",
+        "label": "Ta dokumenten (riskabelt men lönsamt)",
         "effects": [
-          { "type": "gold", "value": 30 },
-          { "type": "damage", "value": 5 }
+          {
+            "type": "gold",
+            "value": 30
+          },
+          {
+            "type": "damage",
+            "value": 5
+          }
         ]
       },
       {
-        "label": "Reassure them and protect their identity",
+        "label": "Lugna hen och skydda hens identitet",
         "effects": [
-          { "type": "heal", "value": 8 },
-          { "type": "gold", "value": 10 }
+          {
+            "type": "heal",
+            "value": 8
+          },
+          {
+            "type": "gold",
+            "value": 10
+          }
         ]
       },
       {
-        "label": "Walk away — too dangerous",
+        "label": "Gå därifrån — för farligt",
         "effects": []
       }
     ]
@@ -27,134 +39,219 @@
   {
     "id": "vanlig-redaktor",
     "name": "Vänlig Redaktör",
-    "text": "Your editor calls. 'Good work out there. I can either give you a bonus or we can invest in upgrading your equipment.'",
+    "text": "Din redaktör ringer. 'Bra jobbat där ute. Du kan få en bonus, eller så satsar vi på att uppgradera din utrustning.'",
     "choices": [
       {
-        "label": "Take the bonus (+50 Press Passes)",
-        "effects": [{ "type": "gold", "value": 50 }]
+        "label": "Ta bonusen (+50 Presskort)",
+        "effects": [
+          {
+            "type": "gold",
+            "value": 50
+          }
+        ]
       },
       {
-        "label": "Upgrade equipment (upgrade a random card)",
-        "effects": [{ "type": "upgrade-random" }]
+        "label": "Uppgradera utrustningen (uppgradera ett slumpat kort)",
+        "effects": [
+          {
+            "type": "upgrade-random"
+          }
+        ]
       }
     ]
   },
   {
     "id": "stamning",
     "name": "Stämning",
-    "text": "A lawyer slaps you with a defamation lawsuit outside the courthouse. 'You can settle out of court, or fight it — but it'll cost you time and energy.'",
+    "text": "En advokat delger dig en stämning för förtal utanför tingsrätten. 'Ni kan förlikas utanför rätten eller ta striden — men det kostar tid och kraft.'",
     "choices": [
       {
-        "label": "Settle out of court (-60 Press Passes)",
-        "effects": [{ "type": "lose-gold", "value": 60 }]
-      },
-      {
-        "label": "Fight it (Lose 10 Credibility, but gain a powerful card)",
+        "label": "Förlikas (−60 Presskort)",
         "effects": [
-          { "type": "damage", "value": 10 },
-          { "type": "add-card", "cardId": "smoking-gun" }
+          {
+            "type": "lose-gold",
+            "value": 60
+          }
         ]
       },
       {
-        "label": "Ignore it (gain Lawsuit curse)",
-        "effects": [{ "type": "add-curse" }]
+        "label": "Ta striden (förlora 10 Trovärdighet, men få ett starkt kort)",
+        "effects": [
+          {
+            "type": "damage",
+            "value": 10
+          },
+          {
+            "type": "add-card",
+            "cardId": "smoking-gun"
+          }
+        ]
+      },
+      {
+        "label": "Strunta i det (få förbannelsen Stämning)",
+        "effects": [
+          {
+            "type": "add-curse"
+          }
+        ]
       }
     ]
   },
   {
     "id": "gammal-kalla",
     "name": "Gammal Källa",
-    "text": "An old source from your early days reaches out. 'I can help you, but I need a favor first. There's a story that needs to be buried.'",
+    "text": "En gammal källa från dina första år hör av sig. 'Jag kan hjälpa dig, men först behöver jag en tjänst. Det finns en historia som måste begravas.'",
     "choices": [
       {
-        "label": "Help them (gain a relic, lose 15 Credibility)",
+        "label": "Hjälp källan (få en relik, förlora 15 Trovärdighet)",
         "effects": [
-          { "type": "damage", "value": 15 },
-          { "type": "add-relic", "relicId": "kallnatverk" }
+          {
+            "type": "damage",
+            "value": 15
+          },
+          {
+            "type": "add-relic",
+            "relicId": "kallnatverk"
+          }
         ]
       },
       {
-        "label": "Refuse and keep your integrity (+10 Max Credibility)",
-        "effects": [{ "type": "max-credibility", "value": 10 }]
+        "label": "Säg nej och behåll din integritet (+10 max-Trovärdighet)",
+        "effects": [
+          {
+            "type": "max-credibility",
+            "value": 10
+          }
+        ]
       }
     ]
   },
   {
     "id": "byfanet",
     "name": "Byfånet",
-    "text": "The town drunk stumbles up to you with a conspiratorial whisper. Most of what he says is nonsense, but something about 'the mayor's secret boat' sounds interesting...",
+    "text": "Byfånen raglar fram och viskar konspiratoriskt. Det mesta är strunt, men något om 'kommunalrådets hemliga båt' låter intressant...",
     "choices": [
       {
-        "label": "Buy him a drink and listen (-20💰, gain a random card)",
+        "label": "Bjud på en öl och lyssna (−20💰, få ett slumpat kort)",
         "effects": [
-          { "type": "lose-gold", "value": 20 },
-          { "type": "add-card", "cardId": "insider-tips" }
+          {
+            "type": "lose-gold",
+            "value": 20
+          },
+          {
+            "type": "add-card",
+            "cardId": "insider-tips"
+          }
         ]
       },
       {
-        "label": "Politely excuse yourself",
-        "effects": [{ "type": "heal", "value": 3 }]
+        "label": "Ursäkta dig artigt",
+        "effects": [
+          {
+            "type": "heal",
+            "value": 3
+          }
+        ]
       }
     ]
   },
   {
     "id": "hemlig-leverans",
     "name": "Hemlig Leverans",
-    "text": "A plain brown envelope appears under your door. Inside: a USB drive and a note saying 'Use wisely. There is no going back.'",
+    "text": "Ett brunt kuvert ligger under dörren. I det: ett USB-minne och en lapp. 'Använd klokt. Det finns ingen väg tillbaka.'",
     "choices": [
       {
-        "label": "Plug it in (gain powerful card, risk +Spin)",
+        "label": "Stoppa in det (få ett starkt kort, risk för Spinn)",
         "effects": [
-          { "type": "add-card", "cardId": "leaked-doc" },
-          { "type": "add-card", "cardId": "spin" }
+          {
+            "type": "add-card",
+            "cardId": "leaked-doc"
+          },
+          {
+            "type": "add-card",
+            "cardId": "spin"
+          }
         ]
       },
       {
-        "label": "Have IT scan it first (lose the surprise, gain 25 💰)",
-        "effects": [{ "type": "gold", "value": 25 }]
+        "label": "Låt IT skanna det först (ingen överraskning, få 25 💰)",
+        "effects": [
+          {
+            "type": "gold",
+            "value": 25
+          }
+        ]
       },
       {
-        "label": "Destroy it (safe, +5 Credibility)",
-        "effects": [{ "type": "heal", "value": 5 }]
+        "label": "Förstör det (säkert, +5 Trovärdighet)",
+        "effects": [
+          {
+            "type": "heal",
+            "value": 5
+          }
+        ]
       }
     ]
   },
   {
     "id": "vagnhall",
     "name": "Vagnhallen",
-    "text": "An abandoned warehouse at the docks. Someone left a cache of documents inside. But the area is watched by security cameras.",
+    "text": "En övergiven lagerlokal i hamnen. Någon har lämnat en hög dokument därinne. Men området övervakas av kameror.",
     "choices": [
       {
-        "label": "Sneak in (-8 Credibility, remove a random card from deck)",
+        "label": "Smyg in (−8 Trovärdighet, ta bort ett slumpat kort ur leken)",
         "effects": [
-          { "type": "damage", "value": 8 },
-          { "type": "remove-card" }
+          {
+            "type": "damage",
+            "value": 8
+          },
+          {
+            "type": "remove-card"
+          }
         ]
       },
       {
-        "label": "Come back at night with backup (+30 💰)",
-        "effects": [{ "type": "gold", "value": 30 }]
+        "label": "Kom tillbaka i natt med förstärkning (+30 💰)",
+        "effects": [
+          {
+            "type": "gold",
+            "value": 30
+          }
+        ]
       }
     ]
   },
   {
     "id": "tips-telefon",
     "name": "Tipstelefonen",
-    "text": "The anonymous tip line rings at 3 AM. A disguised voice tells you: 'Check the third drawer in the city clerk's desk.' Do you trust this?",
+    "text": "Tipstelefonen ringer klockan tre på natten. En förställd röst säger: 'Kolla tredje lådan i kommunsekreterarens skrivbord.' Litar du på det?",
     "choices": [
       {
-        "label": "Go investigate immediately (gain a random rare card)",
+        "label": "Åk och undersök direkt (få ett slumpat sällsynt kort)",
         "effects": [
-          { "type": "add-card", "cardId": "off-the-record" }
+          {
+            "type": "add-card",
+            "cardId": "off-the-record"
+          }
         ]
       },
       {
-        "label": "It's a trap — stay home and rest",
-        "effects": [{ "type": "heal", "value": 12 }]
+        "label": "Det är en fälla — stanna hemma och vila",
+        "effects": [
+          {
+            "type": "heal",
+            "value": 12
+          }
+        ]
       },
       {
-        "label": "Report the tip to your editor (+40 💰)",
-        "effects": [{ "type": "gold", "value": 40 }]
+        "label": "Lämna tipset till redaktören (+40 💰)",
+        "effects": [
+          {
+            "type": "gold",
+            "value": 40
+          }
+        ]
       }
     ]
   }

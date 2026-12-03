@@ -15,11 +15,11 @@ export default class TreasureScene extends Phaser.Scene {
     const M = isMobile();
     const yOff = M ? 80 : 0;
 
-    this.add.text(SIZES.W / 2, 60 + yOff, '📁 LEAKED DOCUMENTS', {
+    this.add.text(SIZES.W / 2, 60 + yOff, '📁 LÄCKTA DOKUMENT', {
       fontFamily: 'Playfair Display', fontSize: M ? '24px' : '28px', color: COLORS.BLUE, fontStyle: 'bold'
     }).setOrigin(0.5);
 
-    this.add.text(SIZES.W / 2, 100 + yOff, 'An anonymous source left something in your mailbox...', {
+    this.add.text(SIZES.W / 2, 100 + yOff, 'En anonym källa har lämnat något i din brevlåda...', {
       fontFamily: 'Lora', fontSize: '14px', color: '#C0B898', fontStyle: 'italic',
       wordWrap: { width: SIZES.W - 60 }, align: 'center'
     }).setOrigin(0.5);
@@ -29,7 +29,7 @@ export default class TreasureScene extends Phaser.Scene {
     const available = allRelics.filter(r => !run.relics.find(rr => rr.id === r.id) && r.tier !== 'boss');
     const relic = available.length > 0
       ? available[Math.floor(Math.random() * available.length)]
-      : { id: 'fallback', name: 'Press Badge', icon: '🎫', description: 'A basic press credential.' };
+      : { id: 'fallback', name: 'Presskort', icon: '🎫', description: 'En enkel presslegitimation.' };
 
     // Chest animation
     const chest = this.add.text(SIZES.W / 2, 220 + yOff, '📦', { fontSize: '64px' }).setOrigin(0.5);
@@ -51,7 +51,7 @@ export default class TreasureScene extends Phaser.Scene {
 
         // Continue button
         this.time.delayedCall(500, () => {
-          this._makeButton(SIZES.W / 2, 430 + yOff, 'CONTINUE', '#1A1208', COLORS.YELLOW, () => {
+          this._makeButton(SIZES.W / 2, 430 + yOff, 'FORTSÄTT', '#1A1208', COLORS.YELLOW, () => {
             if (run.currentNode?.id != null) RunState.completeNode(run.currentNode.id);
             this.cameras.main.fadeOut(200);
             this.time.delayedCall(200, () => this.scene.start('MapScene'));

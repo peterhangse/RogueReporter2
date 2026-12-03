@@ -1,5 +1,6 @@
 /* ShopScene — The Fixer: buy cards, relics, consumables, remove cards */
 import Phaser from 'phaser';
+import { typeSv } from '../sv.js';
 import { COLORS, SIZES, BALANCE, CARD_TYPE_COLORS, isMobile } from '../constants.js';
 import RunState from '../engine/RunState.js';
 
@@ -39,7 +40,7 @@ export default class ShopScene extends Phaser.Scene {
     this.add.graphics().fillStyle(0x0D0B08, 0.95).fillRect(0, 0, SIZES.W, SIZES.H);
 
     // Title
-    this.add.text(SIZES.W / 2, 30, '🕵️ THE FIXER', {
+    this.add.text(SIZES.W / 2, 30, '🕵️ FIXAREN', {
       fontFamily: 'Playfair Display', fontSize: M ? '28px' : '26px', color: COLORS.MONEY, fontStyle: 'bold'
     }).setOrigin(0.5);
 
@@ -53,7 +54,7 @@ export default class ShopScene extends Phaser.Scene {
     const cardGapX = M ? 10 : 160;
     const cardStartX = M ? 20 : 80;
     const cardW = M ? (SIZES.W - 60) / 2 : 140;
-    this.add.text(cardStartX, 95, 'QUESTIONS', {
+    this.add.text(cardStartX, 95, 'FRÅGOR', {
       fontFamily: 'Share Tech Mono', fontSize: M ? '12px' : '11px', color: '#888'
     });
 
@@ -68,7 +69,7 @@ export default class ShopScene extends Phaser.Scene {
 
     // ─── Relics for sale ───
     const relicStartY = M ? 420 : 280;
-    this.add.text(M ? 20 : 80, relicStartY, 'RELICS', {
+    this.add.text(M ? 20 : 80, relicStartY, 'RELIKER', {
       fontFamily: 'Share Tech Mono', fontSize: M ? '12px' : '11px', color: '#888'
     });
 
@@ -81,7 +82,7 @@ export default class ShopScene extends Phaser.Scene {
 
     // ─── Consumables ───
     const consStartY = M ? 560 : 280;
-    this.add.text(M ? 20 : 500, consStartY, 'CONSUMABLES', {
+    this.add.text(M ? 20 : 500, consStartY, 'FÖRBRUKNINGSVAROR', {
       fontFamily: 'Share Tech Mono', fontSize: M ? '12px' : '11px', color: '#888'
     });
 
@@ -95,13 +96,13 @@ export default class ShopScene extends Phaser.Scene {
     // ─── Remove a card ───
     const removeCost = BALANCE.CARD_REMOVE_COST + (run.cardRemoveCount || 0) * BALANCE.CARD_REMOVE_COST_INCREMENT;
     const removeY = M ? 700 : 440;
-    this._makeButton(SIZES.W / 2, removeY, `REMOVE A CARD (-${removeCost} 💰)`, '#2D0A2D', '#9A4ACA', () => {
+    this._makeButton(SIZES.W / 2, removeY, `TA BORT ETT KORT (−${removeCost} 💰)`, '#2D0A2D', '#9A4ACA', () => {
       if (run.pressPasses < removeCost) return;
       this._showCardRemovalPicker(removeCost);
     });
 
     // Leave button
-    this._makeButton(SIZES.W / 2, SIZES.H - (M ? 60 : 40), 'LEAVE', '#1A1A1A', '#555', () => {
+    this._makeButton(SIZES.W / 2, SIZES.H - (M ? 60 : 40), 'GÅ', '#1A1A1A', '#555', () => {
       if (run.currentNode?.id != null) RunState.completeNode(run.currentNode.id);
       delete run._shopInventory; // Clean up temp data
       RunState.save();
@@ -134,9 +135,9 @@ export default class ShopScene extends Phaser.Scene {
 
     // Cost & effects
     const effStr = (card.effects || []).map(e => {
-      if (e.type === 'pressure') return `${e.value} P`;
-      if (e.type === 'rapport') return `${e.value} R`;
-      if (e.type === 'draw') return `Draw ${e.value}`;
+      if (e.type === 'pressure') return `${e.value} Tryck`;
+      if (e.type === 'rapport') return `${e.value} Förtr.`;
+      if (e.type === 'draw') return `Dra ${e.value}`;
       return '';
     }).filter(Boolean).join(', ');
 
@@ -146,7 +147,7 @@ export default class ShopScene extends Phaser.Scene {
 
     // Price
     const priceColor = isDiscount ? '#44FF44' : COLORS.MONEY;
-    this.add.text(x + w / 2, y + h / 2 - 15, `${price} 💰${isDiscount ? ' SALE!' : ''}`, {
+    this.add.text(x + w / 2, y + h / 2 - 15, `${price} 💰${isDiscount ? ' REA!' : ''}`, {
       fontFamily: 'Share Tech Mono', fontSize: '11px', color: priceColor
     }).setOrigin(0.5);
 
@@ -240,7 +241,7 @@ export default class ShopScene extends Phaser.Scene {
     overlay.fillRect(0, 0, SIZES.W, SIZES.H);
     overlay.setDepth(100).setInteractive(new Phaser.Geom.Rectangle(0, 0, SIZES.W, SIZES.H), Phaser.Geom.Rectangle.Contains);
 
-    const title = this.add.text(SIZES.W / 2, 30, 'CHOOSE A CARD TO REMOVE', {
+    const title = this.add.text(SIZES.W / 2, 30, 'VÄLJ ETT KORT ATT TA BORT', {
       fontFamily: 'Share Tech Mono', fontSize: '14px', color: '#9A4ACA'
     }).setOrigin(0.5).setDepth(101);
 
@@ -269,7 +270,7 @@ export default class ShopScene extends Phaser.Scene {
       const nameLabel = this.add.text(cx + 28, cy + 4, `${entry.upgraded ? '★ ' : ''}${def.name}`, {
         fontFamily: 'Playfair Display', fontSize: '11px', color: colors.text
       }).setDepth(102);
-      const typeLabel = this.add.text(cx + 28, cy + 22, def.type, {
+      const typeLabel = this.add.text(cx + 28, cy + 22, typeSv(def.type), {
         fontFamily: 'Share Tech Mono', fontSize: '8px', color: '#888'
       }).setDepth(102);
 
@@ -287,7 +288,7 @@ export default class ShopScene extends Phaser.Scene {
       items.push(cardBg, costLabel, nameLabel, typeLabel, zone);
     });
 
-    const cancel = this.add.text(SIZES.W / 2, SIZES.H - 40, 'CANCEL', {
+    const cancel = this.add.text(SIZES.W / 2, SIZES.H - 40, 'AVBRYT', {
       fontFamily: 'Share Tech Mono', fontSize: '13px', color: '#888'
     }).setOrigin(0.5).setDepth(101).setInteractive({ useHandCursor: true });
     cancel.on('pointerup', () => {

@@ -31,25 +31,25 @@ export default class PlatformScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     // Choose label
-    this.add.text(W / 2, 230, 'Välj plattform / Choose platform', {
+    this.add.text(W / 2, 230, 'Välj plattform', {
       fontFamily: 'Lora', fontSize: '16px', color: '#C0B898', fontStyle: 'italic'
     }).setOrigin(0.5);
 
     // Auto-detect hint
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (isTouchDevice) {
-      this.add.text(W / 2, 260, '📱 Touch detected – Mobile rekommenderas', {
+      this.add.text(W / 2, 260, '📱 Pekskärm hittad – mobil rekommenderas', {
         fontFamily: 'Share Tech Mono', fontSize: '11px', color: '#888'
       }).setOrigin(0.5);
     }
 
     // ─── DESKTOP BUTTON ───
-    this._makePlatformButton(W / 2 - 170, 360, '💻', 'DATOR', 'Mus & tangentbord\n960 × 600 landskap', () => {
+    this._makePlatformButton(W / 2 - 170, 360, '💻', 'DATOR', 'Mus & tangentbord\n960 × 600 liggande', () => {
       this._selectPlatform('desktop');
     });
 
     // ─── MOBILE BUTTON ───
-    this._makePlatformButton(W / 2 + 170, 360, '📱', 'MOBIL', 'Touch-optimerat\n540 × 960 porträtt', () => {
+    this._makePlatformButton(W / 2 + 170, 360, '📱', 'MOBIL', 'För pekskärm\n540 × 960 stående', () => {
       this._selectPlatform('mobile');
     });
 

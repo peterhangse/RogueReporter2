@@ -1,5 +1,7 @@
 /* CardRewardScene — pick 1 of 3 cards after combat */
 import Phaser from 'phaser';
+import { typeSv, raritySv, keywordSv } from '../sv.js';
+import { statusName } from '../engine/StatusManager.js';
 import { COLORS, SIZES, FONTS, CARD_TYPE_COLORS, isMobile } from '../constants.js';
 import RunState from '../engine/RunState.js';
 
@@ -56,20 +58,20 @@ export default class CardRewardScene extends Phaser.Scene {
     g.fillRect(0, 0, SIZES.W, SIZES.H);
 
     // Title
-    this.add.text(SIZES.W / 2, 40, '📰 INTERVIEW COMPLETE', {
+    this.add.text(SIZES.W / 2, 40, '📰 INTERVJUN KLAR', {
       fontFamily: 'Playfair Display', fontSize: '24px', color: COLORS.YELLOW, fontStyle: 'bold'
     }).setOrigin(0.5);
 
     // PP gained
-    this.add.text(SIZES.W / 2, 75, `+${this.ppGained} Press Passes`, {
+    this.add.text(SIZES.W / 2, 75, `+${this.ppGained} Presskort`, {
       fontFamily: 'Share Tech Mono', fontSize: '13px', color: COLORS.MONEY
     }).setOrigin(0.5);
 
     // "Choose a card" label
     const deckFull = run.deck.length >= 40;
     this.add.text(SIZES.W / 2, 110, deckFull
-      ? `Deck full (${run.deck.length}/40) — skip or remove cards at rest sites`
-      : `Choose a card to add to your deck (${run.deck.length}/40):`, {
+      ? `Leken är full (${run.deck.length}/40) — hoppa över eller ta bort kort hos Fixaren`
+      : `Välj ett kort till leken (${run.deck.length}/40):`, {
       fontFamily: 'Lora', fontSize: '14px', color: deckFull ? '#CC8822' : '#C0B898'
     }).setOrigin(0.5);
 
@@ -91,7 +93,7 @@ export default class CardRewardScene extends Phaser.Scene {
       const available = allRelics.filter(r => !run.relics.find(rr => rr.id === r.id) && r.tier !== 'boss' && r.tier !== 'starter');
       if (available.length > 0) {
         const relic = available[Math.floor(Math.random() * available.length)];
-        this.add.text(SIZES.W / 2, SIZES.H - 110, 'Elite Reward:', {
+        this.add.text(SIZES.W / 2, SIZES.H - 110, 'Belöning:', {
           fontFamily: 'Share Tech Mono', fontSize: '11px', color: '#888'
         }).setOrigin(0.5);
 
@@ -102,13 +104,13 @@ export default class CardRewardScene extends Phaser.Scene {
         }).setOrigin(0.5).setInteractive({ useHandCursor: true });
         relicBtn.on('pointerup', () => {
           RunState.addRelic(relic);
-          relicBtn.setText('✅ ' + relic.name + ' obtained!').disableInteractive();
+          relicBtn.setText('✅ ' + relic.name + ' är din!').disableInteractive();
         });
       }
     }
 
     // Skip button
-    this._makeButton(SIZES.W / 2, SIZES.H - (M ? 70 : 50), 'SKIP', '#333', '#666', () => {
+    this._makeButton(SIZES.W / 2, SIZES.H - (M ? 70 : 50), 'HOPPA ÖVER', '#333', '#666', () => {
       this._goToMap();
     });
   }
@@ -139,7 +141,7 @@ export default class CardRewardScene extends Phaser.Scene {
     }).setOrigin(0.5, 0);
 
     // Type
-    const typeLabel = card.type.charAt(0).toUpperCase() + card.type.slice(1);
+    const typeLabel = typeSv(card.type);
     this.add.text(x, y - h / 2 + 70, typeLabel, {
       fontFamily: 'Share Tech Mono', fontSize: '10px', color: '#888'
     }).setOrigin(0.5, 0);
@@ -153,7 +155,7 @@ export default class CardRewardScene extends Phaser.Scene {
 
     // Keywords
     if (card.keywords?.length) {
-      const kwStr = card.keywords.map(k => k.replace(/-/g, ' ')).join(' · ');
+      const kwStr = card.keywords.map(keywordSv).join(' · ');
       this.add.text(x, y + h / 2 - 20, kwStr, {
         fontFamily: 'Share Tech Mono', fontSize: '9px', color: '#888', fontStyle: 'italic'
       }).setOrigin(0.5, 1);
@@ -161,7 +163,7 @@ export default class CardRewardScene extends Phaser.Scene {
 
     // Rarity
     const rarityColors = { common: '#888', uncommon: '#4A8ACA', rare: '#F5C518' };
-    this.add.text(x, y + h / 2 - 8, card.rarity || '', {
+    this.add.text(x, y + h / 2 - 8, card.rarity ? raritySv(card.rarity) : '', {
       fontFamily: 'Share Tech Mono', fontSize: '9px', color: rarityColors[card.rarity] || '#888'
     }).setOrigin(0.5, 1);
 
@@ -184,14 +186,14 @@ export default class CardRewardScene extends Phaser.Scene {
     const parts = [];
     for (const eff of (card.effects || [])) {
       switch (eff.type) {
-        case 'pressure': parts.push(`${eff.value}${eff.hits > 1 ? `×${eff.hits}` : ''} Pressure`); break;
-        case 'pressure-all': parts.push(`${eff.value} Pressure ALL`); break;
-        case 'rapport': parts.push(`${eff.value} Rapport`); break;
-        case 'draw': parts.push(`Draw ${eff.value}`); break;
-        case 'apply-status': parts.push(`${eff.stacks || 1} ${eff.status.replace(/-/g, ' ')}`); break;
-        case 'apply-status-all': parts.push(`${eff.stacks || 1} ${eff.status.replace(/-/g, ' ')} ALL`); break;
-        case 'heal': parts.push(`Heal ${eff.value}`); break;
-        case 'gain-focus': parts.push(`+${eff.value} Focus`); break;
+        case 'pressure': parts.push(`${eff.value}${eff.hits > 1 ? `×${eff.hits}` : ''} Tryck`); break;
+        case 'pressure-all': parts.push(`${eff.value} Tryck ALLA`); break;
+        case 'rapport': parts.push(`${eff.value} Förtroende`); break;
+        case 'draw': parts.push(`Dra ${eff.value}`); break;
+        case 'apply-status': parts.push(`${eff.stacks || 1} ${statusName(eff.status)}`); break;
+        case 'apply-status-all': parts.push(`${eff.stacks || 1} ${statusName(eff.status)} ALLA`); break;
+        case 'heal': parts.push(`Läk ${eff.value}`); break;
+        case 'gain-focus': parts.push(`+${eff.value} Fokus`); break;
       }
     }
     return parts.join('\n') || card.description || '';

@@ -7,26 +7,30 @@
 
 const STATUS_DEFS = {
   // Reporter buffs
-  'on-a-roll':      { type: 'intensity', name: 'On a Roll', icon: '📈', desc: '+{n} Pressure per hit' },
-  'thick-skin':     { type: 'intensity', name: 'Thick Skin', icon: '🛡️', desc: '+{n} Rapport per block card' },
-  'adrenaline':     { type: 'intensity', name: 'Adrenaline', icon: '⚡', desc: 'Draw {n} extra cards next turn' },
-  'notoriety':      { type: 'intensity', name: 'Notoriety', icon: '📰', desc: '+{n} Pressure to ALL subjects' },
-  'press-shield':   { type: 'duration',  name: 'Press Shield', icon: '🔰', desc: 'Negate next {n} attacks' },
-  'persistent-narrative': { type: 'intensity', name: 'Persistent Narrative', icon: '📝', desc: '{n} Pressure at end of turn' },
+  'on-a-roll':      { type: 'intensity', name: 'I farten', icon: '📈', desc: '+{n} Tryck per träff' },
+  'thick-skin':     { type: 'intensity', name: 'Tjockt skinn', icon: '🛡️', desc: '+{n} Förtroende per förtroendekort' },
+  'adrenaline':     { type: 'intensity', name: 'Adrenalin', icon: '⚡', desc: 'Dra {n} extra kort nästa tur' },
+  'notoriety':      { type: 'intensity', name: 'Ryktbarhet', icon: '📰', desc: '+{n} Tryck till ALLA' },
+  'press-shield':   { type: 'duration',  name: 'Pressköld', icon: '🔰', desc: 'Stoppar nästa {n} angrepp' },
+  'persistent-narrative': { type: 'intensity', name: 'Ihärdig berättelse', icon: '📝', desc: '{n} Tryck vid turens slut' },
 
   // Subject debuffs
-  'flustered':      { type: 'duration', name: 'Flustered', icon: '😰', desc: 'Take 50% more Pressure for {n} turns' },
-  'rattled':        { type: 'duration', name: 'Rattled', icon: '😨', desc: 'Deal 25% less damage for {n} turns' },
-  'cornered':       { type: 'duration',  name: 'Cornered', icon: '🔒', desc: 'Cannot gain Guarded for {n} turns' },
-  'contradicted':   { type: 'intensity', name: 'Contradicted', icon: '❌', desc: 'Take {n} damage when buffing' },
-  'off-message':    { type: 'duration',  name: 'Off Message', icon: '🤐', desc: 'Cannot attack for {n} turns' },
+  'flustered':      { type: 'duration', name: 'Stressad', icon: '😰', desc: 'Tar 50 % mer Tryck i {n} turer' },
+  'rattled':        { type: 'duration', name: 'Skakad', icon: '😨', desc: 'Gör 25 % mindre skada i {n} turer' },
+  'cornered':       { type: 'duration',  name: 'Trängd', icon: '🔒', desc: 'Kan inte bli Garderad i {n} turer' },
+  'contradicted':   { type: 'intensity', name: 'Motsägelse', icon: '❌', desc: 'Tar {n} skada vid förstärkning' },
+  'off-message':    { type: 'duration',  name: 'Ur kurs', icon: '🤐', desc: 'Kan inte angripa i {n} turer' },
 
   // Subject buffs
-  'guarded':        { type: 'intensity', name: 'Guarded', icon: '🛡️', desc: 'Absorb {n} Pressure' },
-  'lawyer-present': { type: 'intensity', name: 'Lawyer Present', icon: '⚖️', desc: 'Reduce Pressure by {n}' },
-  'sympathy-armor': { type: 'intensity', name: 'Sympathy Armor', icon: '💔', desc: 'Absorb {n} Pressure (boss)' },
-  'pr-spin':        { type: 'intensity', name: 'PR Spin', icon: '🔄', desc: 'Gain {n} Composure each turn' },
+  'guarded':        { type: 'intensity', name: 'Garderad', icon: '🛡️', desc: 'Tar upp {n} Tryck' },
+  'lawyer-present': { type: 'intensity', name: 'Advokat närvarande', icon: '⚖️', desc: 'Minskar Tryck med {n}' },
+  'sympathy-armor': { type: 'intensity', name: 'Sympatisköld', icon: '💔', desc: 'Tar upp {n} Tryck (boss)' },
+  'pr-spin':        { type: 'intensity', name: 'PR-spinn', icon: '🔄', desc: 'Får {n} Fattning varje tur' },
 };
+
+export function statusName(id) {
+  return STATUS_DEFS[id]?.name || String(id).replace(/-/g, ' ');
+}
 
 export default class StatusManager {
   constructor() {

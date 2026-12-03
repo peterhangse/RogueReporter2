@@ -41,13 +41,13 @@ export default class MenuScene extends Phaser.Scene {
 
     // Subtitle
     const subY = M ? 240 : 195;
-    this.add.text(cx, subY, 'A journalism roguelike', {
+    this.add.text(cx, subY, 'Ett roguelike om grävande journalistik', {
       fontFamily: 'Lora', fontSize: M ? '17px' : '16px', color: '#C0B898', fontStyle: 'italic'
     }).setOrigin(0.5);
 
     // Teaser
     const teaseY = M ? 290 : 250;
-    this.add.text(cx, teaseY, '"City Hall rattled as anonymous source leaks documents to press"', {
+    this.add.text(cx, teaseY, '"Stadshuset skakat när anonym källa läcker dokument till pressen"', {
       fontFamily: 'Special Elite', fontSize: M ? '14px' : '13px', color: '#888',
       wordWrap: { width: M ? SIZES.W - 60 : 500 }, align: 'center'
     }).setOrigin(0.5);
@@ -90,7 +90,7 @@ export default class MenuScene extends Phaser.Scene {
     }, 0.6, btnW, btnH);
 
     // Footer
-    this.add.text(cx, SIZES.H - 30, 'Slay the Spire meets investigative journalism', {
+    this.add.text(cx, SIZES.H - 30, 'Slay the Spire möter grävande journalistik', {
       fontFamily: 'Share Tech Mono', fontSize: M ? '11px' : '10px', color: '#555'
     }).setOrigin(0.5);
   }
@@ -125,19 +125,19 @@ export default class MenuScene extends Phaser.Scene {
     overlay.setInteractive(new Phaser.Geom.Rectangle(0, 0, SIZES.W, SIZES.H), Phaser.Geom.Rectangle.Contains);
     items.push(overlay);
 
-    items.push(this.add.text(SIZES.W / 2, 30, 'HOW TO PLAY', {
+    items.push(this.add.text(SIZES.W / 2, 30, 'HUR MAN SPELAR', {
       fontFamily: 'Playfair Display', fontSize: M ? '26px' : '24px', color: COLORS.YELLOW, fontStyle: 'bold'
     }).setOrigin(0.5));
 
     const sections = [
-      ['🎙️ THE GOAL', 'You are an investigative journalist. Interview subjects, break through their composure, and crack the story across 3 acts.'],
-      ['🃏 CARDS', M
-        ? 'Each turn: draw 5 cards, get 3 Focus.\n• Pressure (red) — damage\n• Rapport (blue) — block (resets each turn!)\n• Angle (gold) — exhausts after use\n• Spin/Lawsuit — unplayable!\nTap cards to play them.'
-        : 'Each turn you draw 5 cards and get 3 Focus.\n• Pressure (red) — deal damage to break composure\n• Rapport (blue) — block incoming damage (resets each turn!)\n• Angle (gold) — powerful persistent effects, exhaust after use\n• Spin (grey) — clutter added by subjects, unplayable!\n• Lawsuit (purple) — legal trouble, unplayable!\nDrag cards UP into the subject area to play them.'],
-      ['⚡ FOCUS', 'Cards cost Focus (shown on orb). Focus refills each turn. Some cards cost 0, some cost X (all remaining focus). Plan your plays wisely!'],
-      ['❤️ CREDIBILITY & 🛡️ RAPPORT', 'Credibility is your HP — reach 0 and your career is over. Subjects attack each turn.\nRapport absorbs damage before Credibility. ⚠️ Rapport resets to 0 each turn!'],
-      ['🗺️ THE MAP', '🎙️ Interview · 😠 Hostile elite · 🏛️ Boss\n🏢 Newsroom (rest/upgrade) · 🕵️ Fixer (shop)\n📁 Leaked Docs (treasure) · 📞 Anonymous Tips (events)'],
-      ['📝 KEYWORDS', 'Exhaust — removed this fight · Ethereal — exhausts if not played\nRetain — stays in hand · Innate — drawn turn 1\nGuarded — absorbs pressure · Flustered — takes 50% more pressure'],
+      ['🎙️ MÅLET', 'Du är grävande reporter. Intervjua personer, knäck deras fattning och spräck storyn genom tre akter.'],
+      ['🃏 KORT', M
+        ? 'Varje tur: dra 5 kort, få 3 Fokus.\n• Tryck (röd) — skada\n• Förtroende (blå) — skydd (nollställs varje tur!)\n• Vinkel (guld) — förbrukas efter användning\n• Spinn/Stämning — ospelbara!\nTryck på ett kort för att spela det.'
+        : 'Varje tur drar du 5 kort och får 3 Fokus.\n• Tryck (röd) — skada som knäcker fattningen\n• Förtroende (blå) — skydd mot angrepp (nollställs varje tur!)\n• Vinkel (guld) — starka varaktiga effekter, förbrukas efter användning\n• Spinn (grå) — skräp som personerna lägger i din lek, ospelbart!\n• Stämning (lila) — juridiskt trassel, ospelbart!\nDra korten UPP mot personen, klicka eller tryck 1–9 för att spela dem.'],
+      ['⚡ FOKUS', 'Korten kostar Fokus (siffran i hörnet). Fokus fylls på varje tur. Vissa kort kostar 0, vissa X (allt Fokus du har kvar). Planera dragen!'],
+      ['❤️ TROVÄRDIGHET & 🛡️ FÖRTROENDE', 'Trovärdighet är ditt liv — når den 0 är karriären slut. Personerna angriper varje tur.\nFörtroende tar skadan före Trovärdigheten. ⚠️ Förtroendet nollställs varje tur!'],
+      ['🗺️ KARTAN', '🎙️ Intervju · 😠 Fientlig · 🏛️ Boss\n🏢 Redaktionen (vila/uppgradera) · 🕵️ Fixaren (butik)\n📁 Läckta dokument (skatt) · 📞 Anonyma tips (händelser)'],
+      ['📝 NYCKELORD', 'Förbrukas — borta resten av intervjun · Flyktig — förbrukas om det inte spelas\nBehålls — stannar i handen · Alltid i starthanden — dras första turen\nGarderad — tar upp tryck · Stressad — tar 50 % mer tryck'],
     ];
 
     const sectionGap = M ? 90 : 75;
@@ -156,7 +156,7 @@ export default class MenuScene extends Phaser.Scene {
       }));
     });
 
-    const closeBtn = this.add.text(SIZES.W / 2, SIZES.H - 30, 'CLOSE', {
+    const closeBtn = this.add.text(SIZES.W / 2, SIZES.H - 30, 'STÄNG', {
       fontFamily: 'Share Tech Mono', fontSize: M ? '16px' : '14px', color: COLORS.PAPER
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     closeBtn.on('pointerup', () => { items.forEach(i => i.destroy()); closeBtn.destroy(); });

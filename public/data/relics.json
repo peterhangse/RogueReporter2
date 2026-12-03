@@ -4,9 +4,12 @@
     "name": "Branschrykte",
     "icon": "📰",
     "tier": "starter",
-    "description": "Heal 6 Credibility after each interview.",
+    "description": "Läk 6 Trovärdighet efter varje intervju.",
     "hook": "onInterviewWin",
-    "effect": { "type": "heal", "value": 6 }
+    "effect": {
+      "type": "heal",
+      "value": 6
+    }
   },
   {
     "id": "sliten-presslegitimation",
@@ -14,9 +17,12 @@
     "icon": "🪪",
     "tier": "common",
     "shopPrice": 120,
-    "description": "+1 Focus at the start of each interview.",
+    "description": "+1 Fokus i början av varje intervju.",
     "hook": "onInterviewStart",
-    "effect": { "type": "max-focus", "value": 1 }
+    "effect": {
+      "type": "max-focus",
+      "value": 1
+    }
   },
   {
     "id": "barbar-bandspelaren",
@@ -24,9 +30,12 @@
     "icon": "📻",
     "tier": "common",
     "shopPrice": 100,
-    "description": "Draw 1 extra card at the start of each turn.",
+    "description": "Dra 1 extra kort i början av varje tur.",
     "hook": "onTurnStart",
-    "effect": { "type": "draw", "value": 1 }
+    "effect": {
+      "type": "draw",
+      "value": 1
+    }
   },
   {
     "id": "notisblock",
@@ -34,9 +43,13 @@
     "icon": "📝",
     "tier": "common",
     "shopPrice": 100,
-    "description": "+1 On a Roll at the start of each interview.",
+    "description": "+1 I farten i början av varje intervju.",
     "hook": "onInterviewStart",
-    "effect": { "type": "apply-status", "status": "on-a-roll", "stacks": 1 }
+    "effect": {
+      "type": "apply-status",
+      "status": "on-a-roll",
+      "stacks": 1
+    }
   },
   {
     "id": "bestaende-instinkt",
@@ -44,9 +57,12 @@
     "icon": "🎯",
     "tier": "common",
     "shopPrice": 90,
-    "description": "+3 Rapport at the start of each turn.",
+    "description": "+3 Förtroende i början av varje tur.",
     "hook": "onTurnStart",
-    "effect": { "type": "rapport", "value": 3 }
+    "effect": {
+      "type": "rapport",
+      "value": 3
+    }
   },
   {
     "id": "deadlineklocka",
@@ -54,9 +70,12 @@
     "icon": "⏰",
     "tier": "common",
     "shopPrice": 110,
-    "description": "Deal 3 Pressure to ALL subjects at the start of each turn.",
+    "description": "Ge 3 Tryck till ALLA i början av varje tur.",
     "hook": "onTurnStart",
-    "effect": { "type": "pressure-all", "value": 3 }
+    "effect": {
+      "type": "pressure-all",
+      "value": 3
+    }
   },
   {
     "id": "sista-korrekturlasning",
@@ -64,9 +83,12 @@
     "icon": "✏️",
     "tier": "common",
     "shopPrice": 80,
-    "description": "Heal 2 after each interview.",
+    "description": "Läk 2 efter varje intervju.",
     "hook": "onInterviewWin",
-    "effect": { "type": "heal", "value": 2 }
+    "effect": {
+      "type": "heal",
+      "value": 2
+    }
   },
   {
     "id": "linsteleskop",
@@ -74,7 +96,7 @@
     "icon": "🔭",
     "tier": "uncommon",
     "shopPrice": 180,
-    "description": "Subjects reveal their intents for the NEXT turn too.",
+    "description": "Du ser också vad intervjupersonerna tänker göra NÄSTA tur.",
     "hook": "passive"
   },
   {
@@ -83,9 +105,12 @@
     "icon": "🕸️",
     "tier": "uncommon",
     "shopPrice": 160,
-    "description": "+10 Rapport at the start of each interview.",
+    "description": "+10 Förtroende i början av varje intervju.",
     "hook": "onInterviewStart",
-    "effect": { "type": "rapport", "value": 10 }
+    "effect": {
+      "type": "rapport",
+      "value": 10
+    }
   },
   {
     "id": "anteckningsbok",
@@ -93,9 +118,12 @@
     "icon": "📕",
     "tier": "uncommon",
     "shopPrice": 170,
-    "description": "Every 2nd Pressure card deals double. (Pen Nib equivalent)",
+    "description": "Vartannat Tryck-kort ger dubbelt.",
     "hook": "onPressureCardPlayed",
-    "effect": { "type": "double-damage-every-n", "n": 2 }
+    "effect": {
+      "type": "double-damage-every-n",
+      "n": 2
+    }
   },
   {
     "id": "whistleblower-kontakt",
@@ -103,9 +131,13 @@
     "icon": "🤫",
     "tier": "uncommon",
     "shopPrice": 200,
-    "description": "Gain 1 On a Roll when you Exhaust a card.",
+    "description": "Få 1 I farten när ett kort förbrukas.",
     "hook": "onExhaust",
-    "effect": { "type": "apply-status", "status": "on-a-roll", "stacks": 1 }
+    "effect": {
+      "type": "apply-status",
+      "status": "on-a-roll",
+      "stacks": 1
+    }
   },
   {
     "id": "krypterad-enhet",
@@ -113,9 +145,13 @@
     "icon": "🔐",
     "tier": "uncommon",
     "shopPrice": 190,
-    "description": "At the start of each turn, if you have 0 Rapport, gain 8 Rapport.",
+    "description": "Har du 0 Förtroende när turen börjar får du 8 Förtroende.",
     "hook": "onTurnStart",
-    "effect": { "type": "conditional-rapport", "condition": "rapport-zero", "value": 8 }
+    "effect": {
+      "type": "conditional-rapport",
+      "condition": "rapport-zero",
+      "value": 8
+    }
   },
   {
     "id": "burner-telefon",
@@ -123,9 +159,12 @@
     "icon": "📱",
     "tier": "rare",
     "shopPrice": 280,
-    "description": "+1 Focus every turn.",
+    "description": "+1 Fokus varje tur.",
     "hook": "onTurnStart",
-    "effect": { "type": "gain-focus", "value": 1 }
+    "effect": {
+      "type": "gain-focus",
+      "value": 1
+    }
   },
   {
     "id": "dod-kalla",
@@ -133,9 +172,12 @@
     "icon": "💀",
     "tier": "rare",
     "shopPrice": 300,
-    "description": "When you take damage, deal 3 Pressure to ALL subjects.",
+    "description": "När du tar skada får ALLA 3 Tryck.",
     "hook": "onDamageTaken",
-    "effect": { "type": "pressure-all", "value": 3 }
+    "effect": {
+      "type": "pressure-all",
+      "value": 3
+    }
   },
   {
     "id": "pulitzerprisnominering",
@@ -143,38 +185,57 @@
     "icon": "🏆",
     "tier": "rare",
     "shopPrice": 350,
-    "description": "+5 Max Credibility. Heal to full.",
+    "description": "+5 max-Trovärdighet. Läk helt.",
     "hook": "onPickup",
-    "effect": { "type": "max-credibility", "value": 5 }
+    "effect": {
+      "type": "max-credibility",
+      "value": 5
+    }
   },
   {
     "id": "tabloid-instinkt",
     "name": "Tabloid-instinkt",
     "icon": "🗞️",
     "tier": "boss",
-    "description": "+1 Focus per turn. Start each interview with 2 On a Roll.",
+    "description": "+1 Fokus per tur. Börja varje intervju med 2 I farten.",
     "hook": "onInterviewStart",
-    "effect": { "type": "multi", "effects": [
-      { "type": "max-focus", "value": 1 },
-      { "type": "apply-status", "status": "on-a-roll", "stacks": 2 }
-    ]}
+    "effect": {
+      "type": "multi",
+      "effects": [
+        {
+          "type": "max-focus",
+          "value": 1
+        },
+        {
+          "type": "apply-status",
+          "status": "on-a-roll",
+          "stacks": 2
+        }
+      ]
+    }
   },
   {
     "id": "adrenalinspruta",
     "name": "Adrenalinspruta",
     "icon": "💉",
     "tier": "boss",
-    "description": "Draw 2 extra cards per turn.",
+    "description": "Dra 2 extra kort per tur.",
     "hook": "onTurnStart",
-    "effect": { "type": "draw", "value": 2 }
+    "effect": {
+      "type": "draw",
+      "value": 2
+    }
   },
   {
     "id": "redaktionens-stod",
     "name": "Redaktionens Stöd",
     "icon": "🤝",
     "tier": "boss",
-    "description": "Heal 3 at the start of each turn.",
+    "description": "Läk 3 i början av varje tur.",
     "hook": "onTurnStart",
-    "effect": { "type": "heal", "value": 3 }
+    "effect": {
+      "type": "heal",
+      "value": 3
+    }
   }
 ]

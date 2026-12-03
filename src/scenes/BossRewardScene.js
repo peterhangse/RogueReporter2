@@ -14,15 +14,15 @@ export default class BossRewardScene extends Phaser.Scene {
     this.add.graphics().fillStyle(0x0D0B08, 0.95).fillRect(0, 0, SIZES.W, SIZES.H);
 
     const actNames = ['', 'Lokalpressen', 'Regionalnytt', 'Riksmedia'];
-    this.add.text(SIZES.W / 2, 40, `🏛️ ACT ${run.act} COMPLETE`, {
+    this.add.text(SIZES.W / 2, 40, `🏛️ AKT ${run.act} KLAR`, {
       fontFamily: 'Playfair Display', fontSize: '28px', color: COLORS.YELLOW, fontStyle: 'bold'
     }).setOrigin(0.5);
 
-    this.add.text(SIZES.W / 2, M ? 110 : 80, `"${actNames[run.act]}" boss defeated!`, {
+    this.add.text(SIZES.W / 2, M ? 110 : 80, `Bossen i "${actNames[run.act]}" är besegrad!`, {
       fontFamily: 'Lora', fontSize: '14px', color: '#C0B898', fontStyle: 'italic'
     }).setOrigin(0.5);
 
-    this.add.text(SIZES.W / 2, M ? 150 : 120, 'Choose a powerful relic:', {
+    this.add.text(SIZES.W / 2, M ? 150 : 120, 'Välj en kraftfull relik:', {
       fontFamily: 'Lora', fontSize: '14px', color: COLORS.PAPER
     }).setOrigin(0.5);
 
@@ -50,7 +50,7 @@ export default class BossRewardScene extends Phaser.Scene {
     });
 
     // SKIP button
-    this._makeButton(SIZES.W / 2, SIZES.H - 50, 'SKIP', '#333', '#666', () => {
+    this._makeButton(SIZES.W / 2, SIZES.H - 50, 'HOPPA ÖVER', '#333', '#666', () => {
       this._advance(run);
     });
   }

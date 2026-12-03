@@ -4,7 +4,8 @@ import { COLORS, SIZES, FONTS, BALANCE, CARD_TYPE_COLORS, INTENT_COLORS, isMobil
 import CombatState from '../engine/CombatState.js';
 import RunState from '../engine/RunState.js';
 import RelicManager from '../engine/RelicManager.js';
-import StatusManager from '../engine/StatusManager.js';
+import StatusManager, { statusName } from '../engine/StatusManager.js';
+import { typeSv, raritySv, keywordSv } from '../sv.js';
 import IntentAI from '../engine/IntentAI.js';
 
 export default class InterviewScene extends Phaser.Scene {
@@ -91,8 +92,8 @@ export default class InterviewScene extends Phaser.Scene {
       // Fallback: generate a basic subject
       return [{ name: 'Stadstjänstemannen', composure: 40 + run.act * 10, tier: 'normal',
         behavior: 'rotation', moves: [
-          { type: 'ATTACK', value: 6, label: 'Deflect 6' },
-          { type: 'GUARD', value: 8, label: 'Guard 8' },
+          { type: 'ATTACK', value: 6, label: 'Undanglidning 6' },
+          { type: 'GUARD', value: 8, label: 'Gardera 8' },
         ]}];
     }
 
@@ -202,7 +203,7 @@ export default class InterviewScene extends Phaser.Scene {
     // Target indicator
     this._selectedTarget = 0;
     if (subjects.length > 1) {
-      this.targetIndicator = this.add.text(0, 0, '▼ TARGET', {
+      this.targetIndicator = this.add.text(0, 0, '▼ MÅL', {
         fontFamily: 'Share Tech Mono', fontSize: '9px', color: COLORS.YELLOW
       }).setOrigin(0.5).setDepth(10);
       this._updateTargetIndicator();
@@ -240,7 +241,7 @@ export default class InterviewScene extends Phaser.Scene {
         let label = intent.label || intent.type;
         if (intent.type === 'ATTACK') {
           if (intent.hits > 1) {
-            label = `${intent.value} × ${intent.hits} hits`;
+            label = `${intent.value} × ${intent.hits} träffar`;
           } else {
             label = `${intent.value}`;
           }
@@ -250,7 +251,7 @@ export default class InterviewScene extends Phaser.Scene {
         d.intentLabel.setText(label).setColor(intentColor);
       } else {
         d.intentIcon.setText(s.composure > 0 ? '' : '💀');
-        d.intentLabel.setText(s.composure > 0 ? '' : 'Cracked');
+        d.intentLabel.setText(s.composure > 0 ? '' : 'Knäckt');
       }
 
       // Guarded
@@ -309,7 +310,7 @@ export default class InterviewScene extends Phaser.Scene {
         fontFamily: 'Playfair Display', fontSize: '26px', color: COLORS.YELLOW, fontStyle: 'bold'
       }).setOrigin(0.5, 0).setDepth(6);
 
-      this.focusLabel = this.add.text(SIZES.W - 60, 36, 'FOCUS', {
+      this.focusLabel = this.add.text(SIZES.W - 60, 36, 'FOKUS', {
         fontFamily: 'Share Tech Mono', fontSize: '9px', color: '#888'
       }).setOrigin(0.5, 0).setDepth(6);
 
@@ -335,7 +336,7 @@ export default class InterviewScene extends Phaser.Scene {
         fontFamily: 'Playfair Display', fontSize: '28px', color: COLORS.YELLOW, fontStyle: 'bold'
       }).setOrigin(0.5);
 
-      this.focusLabel = this.add.text(SIZES.W - 30, 448, 'FOCUS', {
+      this.focusLabel = this.add.text(SIZES.W - 30, 448, 'FOKUS', {
         fontFamily: 'Share Tech Mono', fontSize: '9px', color: '#888'
       }).setOrigin(0.5);
 
@@ -378,7 +379,7 @@ export default class InterviewScene extends Phaser.Scene {
     }).setOrigin(0, 1).setInteractive({ useHandCursor: true });
     this.drawPileText.on('pointerup', () => {
       const sorted = [...this.combat.deckManager.drawPile].sort((a, b) => a.name.localeCompare(b.name));
-      this._showPileViewer('DRAW PILE', sorted);
+      this._showPileViewer('DRAGHÖG', sorted);
     });
 
     // Discard pile
@@ -386,7 +387,7 @@ export default class InterviewScene extends Phaser.Scene {
       fontFamily: 'Share Tech Mono', fontSize: pileSz, color: '#888'
     }).setOrigin(0, 1).setInteractive({ useHandCursor: true });
     this.discardPileText.on('pointerup', () => {
-      this._showPileViewer('DISCARD PILE', this.combat.deckManager.discardPile);
+      this._showPileViewer('SLÄNGHÖG', this.combat.deckManager.discardPile);
     });
 
     // Exhaust
@@ -394,15 +395,15 @@ export default class InterviewScene extends Phaser.Scene {
       fontFamily: 'Share Tech Mono', fontSize: M ? '16px' : '10px', color: '#777'
     }).setOrigin(0, 1).setInteractive({ useHandCursor: true });
     this.exhaustPileText.on('pointerup', () => {
-      this._showPileViewer('EXHAUST PILE', this.combat.deckManager.exhaustPile);
+      this._showPileViewer('FÖRBRUKADE', this.combat.deckManager.exhaustPile);
     });
   }
 
   _updatePileCounters() {
     const dm = this.combat.deckManager;
-    this.drawPileText.setText(`📇 Draw: ${dm.getDrawSize()}`);
-    this.discardPileText.setText(`📤 Discard: ${dm.getDiscardSize()}`);
-    this.exhaustPileText.setText(`🔥 Exhaust: ${dm.getExhaustSize()}`);
+    this.drawPileText.setText(`📇 Draghög: ${dm.getDrawSize()}`);
+    this.discardPileText.setText(`📤 Slänghög: ${dm.getDiscardSize()}`);
+    this.exhaustPileText.setText(`🔥 Förbrukade: ${dm.getExhaustSize()}`);
   }
 
   _createConsumableSlots() {
@@ -414,7 +415,7 @@ export default class InterviewScene extends Phaser.Scene {
     const slotGap = M ? 44 : 36;
 
     // Label
-    this.add.text(30, labelY, 'ITEMS', {
+    this.add.text(30, labelY, 'SAKER', {
       fontFamily: 'Share Tech Mono', fontSize: M ? '10px' : '8px', color: '#666'
     });
     for (let i = 0; i < BALANCE.MAX_CONSUMABLES; i++) {
@@ -437,14 +438,7 @@ export default class InterviewScene extends Phaser.Scene {
       slot.off('pointerover').off('pointerout');
       if (c) {
         slot.on('pointerover', (pointer) => {
-          const desc = (c.effects || []).map(e => {
-            if (e.type === 'gain-focus') return `+${e.value} Focus`;
-            if (e.type === 'heal') return `Heal ${e.value}`;
-            if (e.type === 'pressure-all') return `${e.value} Pressure ALL`;
-            if (e.type === 'draw') return `Draw ${e.value}`;
-            if (e.type === 'apply-status') return `Apply ${(e.status || '').replace(/-/g, ' ')}`;
-            return '';
-          }).filter(Boolean).join(', ');
+          const desc = c.description || '';
           this._showTooltip(pointer.worldX, pointer.worldY - 20, `${c.name}: ${desc}`);
         });
         slot.on('pointerout', () => this._hideTooltip());
@@ -511,7 +505,7 @@ export default class InterviewScene extends Phaser.Scene {
     bg.lineStyle(1.5, 0x4A8A6A, 0.8);
     bg.strokeRoundedRect(bx - bw / 2, by - bh / 2, bw, bh, 6);
 
-    const txt = this.add.text(bx, by, 'END TURN', {
+    const txt = this.add.text(bx, by, 'AVSLUTA TUR', {
       fontFamily: 'Share Tech Mono', fontSize: fSz, color: COLORS.PAPER
     }).setOrigin(0.5);
 
@@ -612,7 +606,7 @@ export default class InterviewScene extends Phaser.Scene {
     container.add(nameText);
 
     // Type label
-    const typeLabel = card.type.charAt(0).toUpperCase() + card.type.slice(1);
+    const typeLabel = typeSv(card.type);
     const typeText = this.add.text(0, nameText.y + nameText.height + 3, typeLabel, {
       fontFamily: 'Share Tech Mono', fontSize: M ? '12px' : '9px', color: '#999'
     }).setOrigin(0.5, 0);
@@ -628,7 +622,7 @@ export default class InterviewScene extends Phaser.Scene {
 
     // Keywords at bottom
     if (card.keywords?.length) {
-      const kwStr = card.keywords.map(k => k.replace(/-/g, ' ')).join(' · ');
+      const kwStr = card.keywords.map(keywordSv).join(' · ');
       const kwText = this.add.text(0, h / 2 - 10, kwStr, {
         fontFamily: 'Share Tech Mono', fontSize: M ? '11px' : '9px', color: '#999', fontStyle: 'italic',
         wordWrap: { width: w - 10 }, align: 'center'
@@ -642,7 +636,7 @@ export default class InterviewScene extends Phaser.Scene {
 
     // Unplayable card indicator (Spin/Lawsuit)
     if (card.type === 'spin' || card.type === 'lawsuit') {
-      const blockLabel = this.add.text(0, h / 2 - 34, card.type === 'spin' ? '🚫 UNPLAYABLE' : '⚖️ UNPLAYABLE', {
+      const blockLabel = this.add.text(0, h / 2 - 34, card.type === 'spin' ? '🚫 OSPELBAR' : '⚖️ OSPELBAR', {
         fontFamily: 'Share Tech Mono', fontSize: '9px', color: '#FF6666'
       }).setOrigin(0.5);
       container.add(blockLabel);
@@ -657,8 +651,8 @@ export default class InterviewScene extends Phaser.Scene {
       // Hover tooltip explaining why unplayable
       zone.setInteractive({ useHandCursor: false });
       const tipText = card.type === 'spin'
-        ? 'Spin: Clogs your deck.\nExhausts at end of turn\nif unplayed.'
-        : 'Lawsuit: A curse card.\nCannot be played.';
+        ? 'Spinn: täpper till leken.\nFörbrukas vid turens slut\nom det inte spelas.'
+        : 'Stämning: ett förbannat kort.\nKan inte spelas.';
       zone.on('pointerover', () => {
         container.setScale(1.04);
         container.setDepth(50);
@@ -724,7 +718,7 @@ export default class InterviewScene extends Phaser.Scene {
             });
             // Show feedback if dragged but not high enough
             if (origY - container.y > 30) {
-              this._popText(container.x, 360, '↑ Drag higher! ↑', '#888');
+              this._popText(container.x, 360, '↑ Dra högre! ↑', '#888');
             }
           }
         });
@@ -749,35 +743,35 @@ export default class InterviewScene extends Phaser.Scene {
       switch (eff.type) {
         case 'pressure':
           if (isXCostCard) {
-            parts.push(`${eff.value}×Focus Pressure`);
+            parts.push(`${eff.value}×Fokus Tryck`);
           } else {
-            parts.push(`${eff.value}${eff.hits > 1 ? `×${eff.hits}` : ''} Pressure`);
+            parts.push(`${eff.value}${eff.hits > 1 ? `×${eff.hits}` : ''} Tryck`);
           }
           break;
         case 'pressure-all':
-          parts.push(`${eff.value} Pressure ALL`);
+          parts.push(`${eff.value} Tryck ALLA`);
           break;
         case 'rapport':
-          parts.push(`${eff.value} Rapport`);
+          parts.push(`${eff.value} Förtroende`);
           break;
         case 'draw':
-          parts.push(`Draw ${eff.value}`);
+          parts.push(`Dra ${eff.value}`);
           break;
         case 'apply-status': {
-          const name = eff.status.replace(/-/g, ' ');
+          const name = statusName(eff.status);
           parts.push(`${eff.stacks || 1} ${name}`);
           break;
         }
         case 'apply-status-all': {
-          const name = eff.status.replace(/-/g, ' ');
-          parts.push(`${eff.stacks || 1} ${name} ALL`);
+          const name = statusName(eff.status);
+          parts.push(`${eff.stacks || 1} ${name} ALLA`);
           break;
         }
         case 'heal':
-          parts.push(`Heal ${eff.value}`);
+          parts.push(`Läk ${eff.value}`);
           break;
         case 'gain-focus':
-          parts.push(`+${eff.value} Focus`);
+          parts.push(`+${eff.value} Fokus`);
           break;
       }
     }
@@ -803,7 +797,7 @@ export default class InterviewScene extends Phaser.Scene {
       } else if (eff.type === 'rapport') {
         this._popText(SIZES.W - 70, 50, `+${eff.value} 🛡️`, '#88BBEE');
       } else if (eff.type === 'status') {
-        this._popText(SIZES.W / 2, 300, `${eff.status}`, '#C8AA40');
+        this._popText(SIZES.W / 2, 300, statusName(eff.status), '#C8AA40');
       }
     }
 
@@ -853,7 +847,7 @@ export default class InterviewScene extends Phaser.Scene {
       const oldRapport = this.combat.reporter.rapport;
       this.combat.startPlayerTurn();
       if (oldRapport > 0) {
-        this._popText(SIZES.W - 140, 38, `🛡️ −${oldRapport} Rapport`, '#88BBEE');
+        this._popText(SIZES.W - 140, 38, `🛡️ −${oldRapport} Förtroende`, '#88BBEE');
       }
       this.endTurnZone.setInteractive({ useHandCursor: true });
       this._refreshUI();
@@ -873,22 +867,22 @@ export default class InterviewScene extends Phaser.Scene {
         this._popText(d.x, d.y + 20, `+${action.value} 🛡️`, '#88BBEE');
         break;
       case 'BUFF':
-        this._popText(d.x, d.y + 20, `${action.status}`, '#C8AA40');
+        this._popText(d.x, d.y + 20, statusName(action.status), '#C8AA40');
         break;
       case 'DEBUFF':
-        this._popText(SIZES.W / 2, 300, `${action.status}`, '#9A4ACA');
+        this._popText(SIZES.W / 2, 300, statusName(action.status), '#9A4ACA');
         break;
       case 'SPIN':
-        this._popText(SIZES.W / 2, 300, `+${action.value} Spin card(s)`, '#666');
+        this._popText(SIZES.W / 2, 300, `+${action.value} Spinnkort`, '#666');
         break;
       case 'NO_COMMENT':
-        this._popText(d.x, d.y + 20, 'No Comment', '#555');
+        this._popText(d.x, d.y + 20, 'Inga kommentarer', '#555');
         break;
       case 'BLOCKED':
-        this._popText(d.x, d.y + 20, action.label || 'Blocked!', '#44FF44');
+        this._popText(d.x, d.y + 20, action.label || 'Blockerat!', '#44FF44');
         break;
       case 'BLOCKED_BY_SHIELD':
-        this._popText(SIZES.W / 2, 300, '🔰 Shield!', '#44FF44');
+        this._popText(SIZES.W / 2, 300, '🔰 Sköld!', '#44FF44');
         break;
     }
   }
@@ -924,7 +918,7 @@ export default class InterviewScene extends Phaser.Scene {
     }
 
     // Show victory flash
-    this._popText(SIZES.W / 2, 200, '📰 CRACKED!', COLORS.YELLOW);
+    this._popText(SIZES.W / 2, 200, '📰 KNÄCKT!', COLORS.YELLOW);
 
     this.time.delayedCall(1000, () => {
       this.cameras.main.fadeOut(200, 0, 0, 0);
@@ -939,7 +933,7 @@ export default class InterviewScene extends Phaser.Scene {
   }
 
   _handleLose() {
-    this._popText(SIZES.W / 2, 200, '💀 CREDIBILITY LOST', COLORS.RED);
+    this._popText(SIZES.W / 2, 200, '💀 TROVÄRDIGHETEN FÖRLORAD', COLORS.RED);
     this.time.delayedCall(1200, () => {
       this.cameras.main.fadeOut(300, 0, 0, 0);
       this.time.delayedCall(300, () => {
@@ -1096,8 +1090,8 @@ export default class InterviewScene extends Phaser.Scene {
     }).setOrigin(0.5, 0));
 
     // Type + rarity
-    const typeLabel = card.type.charAt(0).toUpperCase() + card.type.slice(1);
-    const rarity = card.rarity ? ` · ${card.rarity.charAt(0).toUpperCase() + card.rarity.slice(1)}` : '';
+    const typeLabel = typeSv(card.type);
+    const rarity = card.rarity ? ` · ${raritySv(card.rarity)}` : '';
     items.push(this.add.text(panelX + dw / 2, panelY + 72, `${typeLabel}${rarity}`, {
       fontFamily: 'Share Tech Mono', fontSize: '10px', color: '#888'
     }).setOrigin(0.5, 0));
@@ -1119,7 +1113,7 @@ export default class InterviewScene extends Phaser.Scene {
 
     // Keywords at bottom
     if (card.keywords?.length) {
-      const kwStr = card.keywords.map(k => k.replace(/-/g, ' ')).join(' · ');
+      const kwStr = card.keywords.map(keywordSv).join(' · ');
       items.push(this.add.text(panelX + dw / 2, panelY + dh - 30, kwStr, {
         fontFamily: 'Share Tech Mono', fontSize: '11px', color: COLORS.YELLOW, fontStyle: 'italic'
       }).setOrigin(0.5, 0.5));
@@ -1155,7 +1149,7 @@ export default class InterviewScene extends Phaser.Scene {
       fontFamily: 'Playfair Display', fontSize: M ? '22px' : '20px', color: COLORS.YELLOW, fontStyle: 'bold'
     }).setOrigin(0.5));
 
-    items.push(this.add.text(SIZES.W / 2, 50, `${cards.length} card${cards.length !== 1 ? 's' : ''}`, {
+    items.push(this.add.text(SIZES.W / 2, 50, `${cards.length} kort`, {
       fontFamily: 'Share Tech Mono', fontSize: '11px', color: '#888'
     }).setOrigin(0.5));
 
@@ -1186,7 +1180,7 @@ export default class InterviewScene extends Phaser.Scene {
       }));
     });
 
-    const closeBtn = this.add.text(SIZES.W / 2, SIZES.H - 25, 'CLOSE', {
+    const closeBtn = this.add.text(SIZES.W / 2, SIZES.H - 25, 'STÄNG', {
       fontFamily: 'Share Tech Mono', fontSize: M ? '16px' : '13px', color: COLORS.PAPER
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     closeBtn.on('pointerup', () => { this.pileViewer.destroy(); this.pileViewer = null; });

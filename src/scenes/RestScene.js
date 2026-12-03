@@ -17,16 +17,16 @@ export default class RestScene extends Phaser.Scene {
     g.fillRect(0, 0, SIZES.W, SIZES.H);
 
     // Title
-    this.add.text(SIZES.W / 2, 40, '🏢 NEWSROOM', {
+    this.add.text(SIZES.W / 2, 40, '🏢 REDAKTIONEN', {
       fontFamily: 'Playfair Display', fontSize: '28px', color: COLORS.YELLOW, fontStyle: 'bold'
     }).setOrigin(0.5);
 
-    this.add.text(SIZES.W / 2, 80, 'Take a moment to regroup at the office.', {
+    this.add.text(SIZES.W / 2, 80, 'Ta en stund och samla dig på redaktionen.', {
       fontFamily: 'Lora', fontSize: '14px', color: '#C0B898', fontStyle: 'italic'
     }).setOrigin(0.5);
 
     // Current credibility
-    this.add.text(SIZES.W / 2, 110, `Credibility: ${run.credibility}/${run.maxCredibility}`, {
+    this.add.text(SIZES.W / 2, 110, `Trovärdighet: ${run.credibility}/${run.maxCredibility}`, {
       fontFamily: 'Share Tech Mono', fontSize: '13px', color: COLORS.RED
     }).setOrigin(0.5);
 
@@ -36,7 +36,7 @@ export default class RestScene extends Phaser.Scene {
     // RECOVER button
     const recX = M ? SIZES.W / 2 : SIZES.W / 2 - 140;
     const recY = M ? 200 : 200;
-    this._makeButton(recX, recY, `RECOVER\n+${healAmount} Credibility`, COLORS.DARK_GREEN, COLORS.GREEN, () => {
+    this._makeButton(recX, recY, `ÅTERHÄMTA\n+${healAmount} Trovärdighet`, COLORS.DARK_GREEN, COLORS.GREEN, () => {
       RunState.heal(healAmount);
       this._completeAndLeave();
     });
@@ -44,7 +44,7 @@ export default class RestScene extends Phaser.Scene {
     // REFINE button
     const refX = M ? SIZES.W / 2 : SIZES.W / 2 + 140;
     const refY = M ? 290 : 200;
-    this._makeButton(refX, refY, 'REFINE\nUpgrade a card', COLORS.DARK_BLUE, COLORS.BLUE, () => {
+    this._makeButton(refX, refY, 'FÖRFINA\nUppgradera ett kort', COLORS.DARK_BLUE, COLORS.BLUE, () => {
       this._showUpgradeUI(run);
     });
 
@@ -64,14 +64,14 @@ export default class RestScene extends Phaser.Scene {
     });
 
     if (upgradeable.length === 0) {
-      const t = this.add.text(SIZES.W / 2, 350, 'No upgradeable cards in deck.', {
+      const t = this.add.text(SIZES.W / 2, 350, 'Inga kort i leken kan uppgraderas.', {
         fontFamily: 'Lora', fontSize: '14px', color: '#888'
       }).setOrigin(0.5);
       this.upgradeContainer.add(t);
       return;
     }
 
-    const label = this.add.text(SIZES.W / 2, 300, 'Choose a card to upgrade:', {
+    const label = this.add.text(SIZES.W / 2, 300, 'Välj ett kort att uppgradera:', {
       fontFamily: 'Lora', fontSize: '14px', color: '#C0B898'
     }).setOrigin(0.5);
     this.upgradeContainer.add(label);
@@ -104,7 +104,7 @@ export default class RestScene extends Phaser.Scene {
       }).setOrigin(0.5);
       this.upgradeContainer.add(nameT);
 
-      const upgradeHint = def.upgrade?.name ? `→ ${def.upgrade.name}` : '→ Upgraded';
+      const upgradeHint = def.upgrade?.name ? `→ ${def.upgrade.name}` : '→ Uppgraderad';
       const hintT = this.add.text(x, y + 12, upgradeHint, {
         fontFamily: 'Share Tech Mono', fontSize: '8px', color: '#F5C518'
       }).setOrigin(0.5);

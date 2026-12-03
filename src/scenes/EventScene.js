@@ -14,7 +14,7 @@ export default class EventScene extends Phaser.Scene {
     // Pick random event
     const event = events.length > 0
       ? events[Math.floor(Math.random() * events.length)]
-      : { name: 'Wrong Number', text: 'You answer a mysterious phone call, but it\'s just a wrong number.', choices: [{ label: 'Hang up', effects: [] }] };
+      : { name: 'Fel nummer', text: 'Du svarar i ett mystiskt samtal, men det är bara fel nummer.', choices: [{ label: 'Lägg på', effects: [] }] };
 
     // Background
     this.add.graphics().fillStyle(0x0D0B08, 0.95).fillRect(0, 0, SIZES.W, SIZES.H);
