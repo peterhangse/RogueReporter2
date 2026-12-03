@@ -1,0 +1,51 @@
+# Publicerar spelet på Firebase (https://the-scoop-game.web.app) vid varje ändring på main.
+# Inloggningen mot Google sker utan nyckel: Google Cloud litar på GitHub för just
+# det här repot (Workload Identity Federation, tjänstekontot github-deploy).
+name: Publicera på Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: firebase
+  cancel-in-progress: false
+
+env:
+  PROJEKT: roguereporter-game
+  PROJEKTNUMMER: "1008686411764"
+
+jobs:
+  publicera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installera
+        run: npm ci || npm install
+
+
+      - name: Bygg (Vite → docs/)
+        run: npm run build
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/${{ env.PROJEKTNUMMER }}/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deploy@${{ env.PROJEKT }}.iam.gserviceaccount.com
+
+      - name: Publicera
+        run: npx --yes firebase-tools@13.29.1 deploy --only hosting --project "$PROJEKT" --non-interactive
+
+      - name: Kontrollera att sidan svarar
+        run: |
+          sleep 5
+          curl -fsS https://the-scoop-game.web.app/ | grep -q "The Scoop"

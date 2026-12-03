@@ -68,11 +68,14 @@ https://the-scoop-game.web.app — UI-språk: **svenska**.
 - `MapGenerator` läser COLS/ROWS från SIZES vid varje `generate()`.
 - Räknetips: map rader 0–14 + bossrad 15; HUD visar "Floor X/15".
 - save-keys: `the-scoop-save` (run) + `scoop-platform`; rensa inte bara den ena.
-- Inga tester/linter/CI.
+- Inga tester/linter. CI = publiceringsflödet i GitHub Actions.
 
 ## Köra / deploya
 
-- `npm install && npm run dev`; `npm run build` → docs/; `npm run deploy`.
+- `npm install && npm run dev`; `npm run build` → docs/ (committas).
+- Push till main publicerar automatiskt: `.github/workflows/firebase.yml` bygger och kör
+  `firebase deploy` via Workload Identity Federation (tjänstekonto
+  `github-deploy@roguereporter-game`, poolen `github` delas med originalet).
 - .fabrik-rad: `(test -d node_modules || npm install) && npm run build && git add -A && git commit -m 'uppdatering' && git push origin main && firebase deploy`.
 
 ## Notis
