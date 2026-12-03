@@ -65,6 +65,9 @@ export default class InterviewScene extends Phaser.Scene {
     this._dropZone.lineBetween(0, dzH, SIZES.W, dzH);
     this._dropZone.setVisible(false).setDepth(1);
 
+    // Tangentbord: 1–9 spelar kort, pilar byter mål, E avslutar turen.
+    this._setupKeyboard();
+
     // Start first turn
     this.combat.startPlayerTurn();
     this._refreshUI();
@@ -364,10 +367,10 @@ export default class InterviewScene extends Phaser.Scene {
 
   _createPileCounters() {
     const M = isMobile();
-    const pileY = M ? SIZES.H - 50 : SIZES.H - 30;
-    const discY = M ? SIZES.H - 28 : SIZES.H - 12;
-    const exhX = M ? 140 : 120;
-    const pileSz = M ? '13px' : '12px';
+    const pileY = M ? SIZES.H - 56 : SIZES.H - 30;
+    const discY = M ? SIZES.H - 22 : SIZES.H - 12;
+    const exhX = M ? 200 : 120;
+    const pileSz = M ? '18px' : '12px';
 
     // Draw pile — bottom left
     this.drawPileText = this.add.text(30, pileY, '', {
@@ -388,7 +391,7 @@ export default class InterviewScene extends Phaser.Scene {
 
     // Exhaust
     this.exhaustPileText = this.add.text(exhX, discY, '', {
-      fontFamily: 'Share Tech Mono', fontSize: M ? '11px' : '10px', color: '#555'
+      fontFamily: 'Share Tech Mono', fontSize: M ? '16px' : '10px', color: '#777'
     }).setOrigin(0, 1).setInteractive({ useHandCursor: true });
     this.exhaustPileText.on('pointerup', () => {
       this._showPileViewer('EXHAUST PILE', this.combat.deckManager.exhaustPile);
@@ -533,10 +536,13 @@ export default class InterviewScene extends Phaser.Scene {
     const hand = this.combat.deckManager.hand;
     if (hand.length === 0) return;
 
-    const cardW = SIZES.HAND_CARD_W;
-    const cardH = SIZES.HAND_CARD_H;
     const gap = SIZES.HAND_GAP;
     const maxHandW = SIZES.W - 40; // 20px margin each side
+    // Mobil: krymp korten så att upp till sex ryms utan att täcka varandras namn.
+    const fitW = Math.floor((maxHandW - gap * (hand.length - 1)) / Math.min(hand.length, 6));
+    const cardW = isMobile() ? Math.max(84, Math.min(SIZES.HAND_CARD_W, fitW)) : SIZES.HAND_CARD_W;
+    this._handCardW = cardW;
+    const cardH = SIZES.HAND_CARD_H;
     const idealTotalW = hand.length * (cardW + gap) - gap;
     const step = idealTotalW <= maxHandW
       ? cardW + gap
@@ -555,8 +561,9 @@ export default class InterviewScene extends Phaser.Scene {
   }
 
   _createCardVisual(card, x, y, handIndex) {
-    const w = SIZES.HAND_CARD_W;
+    const w = this._handCardW || SIZES.HAND_CARD_W;
     const h = SIZES.HAND_CARD_H;
+    const M = isMobile();
     const colors = CARD_TYPE_COLORS[card.type] || CARD_TYPE_COLORS.pressure;
     const isXCost = card.keywords?.includes('x-cost');
     const canPlay = card.focusCost <= this.combat.reporter.focus &&
@@ -599,31 +606,32 @@ export default class InterviewScene extends Phaser.Scene {
 
     // Card name
     const nameText = this.add.text(0, -h / 2 + 32, card.name, {
-      fontFamily: 'Playfair Display', fontSize: '13px', color: canPlay ? colors.text : '#666',
+      fontFamily: 'Playfair Display', fontSize: M ? '15px' : '13px', color: canPlay ? colors.text : '#666',
       fontStyle: 'bold', wordWrap: { width: w - 16 }, align: 'center'
     }).setOrigin(0.5, 0);
     container.add(nameText);
 
     // Type label
     const typeLabel = card.type.charAt(0).toUpperCase() + card.type.slice(1);
-    const typeText = this.add.text(0, -h / 2 + 54, typeLabel, {
-      fontFamily: 'Share Tech Mono', fontSize: '9px', color: '#888'
+    const typeText = this.add.text(0, nameText.y + nameText.height + 3, typeLabel, {
+      fontFamily: 'Share Tech Mono', fontSize: M ? '12px' : '9px', color: '#999'
     }).setOrigin(0.5, 0);
     container.add(typeText);
 
     // Effect text
     const effectStr = this._cardEffectString(card);
-    const effectText = this.add.text(0, -h / 2 + 70, effectStr, {
-      fontFamily: 'Lora', fontSize: '11px', color: canPlay ? '#D0C8B0' : '#555',
-      wordWrap: { width: w - 14 }, align: 'center', lineSpacing: 2
+    const effectText = this.add.text(0, typeText.y + typeText.height + 5, effectStr, {
+      fontFamily: 'Lora', fontSize: M ? '13px' : '11px', color: canPlay ? '#D0C8B0' : '#555',
+      wordWrap: { width: w - 12 }, align: 'center', lineSpacing: 2
     }).setOrigin(0.5, 0);
     container.add(effectText);
 
     // Keywords at bottom
     if (card.keywords?.length) {
       const kwStr = card.keywords.map(k => k.replace(/-/g, ' ')).join(' · ');
-      const kwText = this.add.text(0, h / 2 - 16, kwStr, {
-        fontFamily: 'Share Tech Mono', fontSize: '9px', color: '#888', fontStyle: 'italic'
+      const kwText = this.add.text(0, h / 2 - 10, kwStr, {
+        fontFamily: 'Share Tech Mono', fontSize: M ? '11px' : '9px', color: '#999', fontStyle: 'italic',
+        wordWrap: { width: w - 10 }, align: 'center'
       }).setOrigin(0.5, 1);
       container.add(kwText);
     }
@@ -982,7 +990,42 @@ export default class InterviewScene extends Phaser.Scene {
   }
 
   _screenShake(intensity = 3) {
+    // Respektera inställningen för reducerad rörelse
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     this.cameras.main.shake(150, intensity / 1000);
+  }
+
+  _setupKeyboard() {
+    const kb = this.input.keyboard;
+    if (!kb) return;
+    const byt = (steg) => {
+      const levande = this.combat.subjects.map((s, i) => ({ s, i })).filter(o => o.s.composure > 0);
+      if (levande.length < 2) return;
+      const nu = levande.findIndex(o => o.i === this._getTargetIdx());
+      this._selectedTarget = levande[(nu + steg + levande.length) % levande.length].i;
+      this._updateTargetIndicator();
+    };
+    kb.on('keydown', (e) => {
+      if (this.pileViewer) {
+        if (e.key === 'Escape') { this.pileViewer.destroy(); this.pileViewer = null; }
+        return;
+      }
+      if (/^[1-9]$/.test(e.key)) {
+        const i = Number(e.key) - 1;
+        if (i < this.combat.deckManager.hand.length) this._playCard(i);
+      } else if (e.key === 'e' || e.key === 'E') {
+        this._endTurn();
+      } else if (e.key === 'ArrowRight') {
+        byt(1);
+      } else if (e.key === 'ArrowLeft') {
+        byt(-1);
+      }
+    });
+    if (!isMobile()) {
+      this.add.text(SIZES.W - 12, SIZES.H - 6, 'Tangenter: 1–9 spela kort, E avsluta tur, ←→ byt mål', {
+        fontFamily: 'Share Tech Mono', fontSize: '10px', color: '#777'
+      }).setOrigin(1, 1);
+    }
   }
 
   // ─── Tooltip system ───

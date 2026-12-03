@@ -11,9 +11,8 @@ datafiler och kända buggar.
   och kör `npm run build`.
 - Balans: startvärden + statusmultiplikatorer ligger i `src/constants.js`
   (`BALANCE`); kortinnehåll i `public/data/*.json`.
-- Känd latent bugg: `BossRewardScene.js` använder `const M = isMobile()` innan
-  deklarationen (temporal dead zone, rad ~20 vs ~41) — det finns ingen global
-  felgräns. Åtgärda innan scenen börjar användas.
+- Global felgräns finns i `main.js` + `#crash` i `index.html`. Använd aldrig `M`
+  (isMobile) innan `const M = isMobile()` i en scen.
 - Rapport-block återställs varje tur — medveten design, behåll.
 - Det här är **uppföljaren** — RogueReporter (originalet) är ett annat spel
   (konspirationspussel). Kontrollera vilket repo frågan gäller.

@@ -1,8 +1,6 @@
 /* MapGenerator — procedural 7×15 StS-style map */
 import { SIZES } from '../constants.js';
 
-const COLS = SIZES.MAP_COLS;  // 7
-const ROWS = SIZES.MAP_ROWS;  // 15
 const NUM_PATHS = 6;
 
 function rand(min, max) {
@@ -15,6 +13,9 @@ function pick(arr) {
 
 const MapGenerator = {
   generate(act) {
+    // Läses vid anrop, inte vid import, så att plattformens mått gäller.
+    const COLS = SIZES.MAP_COLS;  // 7
+    const ROWS = SIZES.MAP_ROWS;  // 15
     // 1. Create node grid — only nodes that paths pass through will be used
     const grid = [];
     for (let r = 0; r < ROWS + 1; r++) {  // +1 for boss row

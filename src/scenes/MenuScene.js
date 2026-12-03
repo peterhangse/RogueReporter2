@@ -84,12 +84,9 @@ export default class MenuScene extends Phaser.Scene {
     const switchLabel = M ? '💻 Byt till dator' : '📱 Byt till mobil';
     this._makeButton(cx, btnStartY + btnGap * 3, switchLabel, '#1A1A1A', '#555', () => {
       const newPlatform = M ? 'desktop' : 'mobile';
-      setPlatform(newPlatform);
+      // Layouten byggs när spelet startar, så bytet laddar om sidan.
       try { localStorage.setItem('scoop-platform', newPlatform); } catch (e) { /* ok */ }
-      this.scale.resize(SIZES.W, SIZES.H);
-      const container = document.getElementById('game-container');
-      if (container) { container.style.width = SIZES.W + 'px'; container.style.height = SIZES.H + 'px'; }
-      this.scene.restart();
+      window.location.reload();
     }, 0.6, btnW, btnH);
 
     // Footer

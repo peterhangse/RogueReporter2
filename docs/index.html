@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Scoop</title>
+  <title>The Scoop – deckbuilder om grävande journalistik</title>
+  <meta name="description" content="The Scoop är ett kortspel i webbläsaren där du är reporter och pressar fram sanningen i intervjuer, med kortlek, karta och tre akter." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,13 +33,24 @@
       border-radius: 4px;
       box-shadow: 0 0 40px rgba(0,0,0,0.6);
     }
+    #crash {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: rgba(13, 11, 8, 0.94); color: #F5F0E8;
+      font: 16px/1.5 'Lora', Georgia, serif; text-align: center; padding: 24px;
+    }
+    #crash[hidden] { display: none; }
+    #crash button {
+      font: bold 16px 'Share Tech Mono', monospace; color: #0D0B08; background: #F5C518;
+      border: 0; border-radius: 6px; padding: 14px 24px; min-height: 48px; cursor: pointer;
+    }
     /* Hidden font preload */
     .font-preload {
       position: absolute; left: -9999px; top: -9999px;
       font-size: 1px; visibility: hidden;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-F_M0A0Gr.js"></script>
+  <script type="module" crossorigin src="./assets/index-BA7N7oWb.js"></script>
 </head>
 <body>
   <div class="font-preload">
@@ -48,5 +60,9 @@
     <span style="font-family:'Lora'">.</span>
   </div>
   <div id="game-container"></div>
+  <div id="crash" role="alert" hidden>
+    <p>Något gick fel i spelet. Välj Fortsätt i menyn för att spela vidare från kartan.</p>
+    <button type="button" onclick="location.reload()">Tillbaka till menyn</button>
+  </div>
 </body>
 </html>

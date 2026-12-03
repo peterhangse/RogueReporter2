@@ -83,24 +83,8 @@ export default class PlatformScene extends Phaser.Scene {
   }
 
   _selectPlatform(platform) {
-    setPlatform(platform);
-
-    // Resize game canvas
-    this.scale.resize(SIZES.W, SIZES.H);
-
-    // Update HTML container
-    const container = document.getElementById('game-container');
-    if (container) {
-      container.style.width = SIZES.W + 'px';
-      container.style.height = SIZES.H + 'px';
-    }
-
-    // Store choice for reload
+    // Layouten byggs när spelet startar, så ett byte kräver omladdning.
     try { localStorage.setItem('scoop-platform', platform); } catch (e) { /* ok */ }
-
-    this.cameras.main.fadeOut(200, 0, 0, 0);
-    this.time.delayedCall(200, () => {
-      this.scene.start('MenuScene');
-    });
+    window.location.reload();
   }
 }

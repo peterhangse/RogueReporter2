@@ -28,13 +28,7 @@ export default class BootScene extends Phaser.Scene {
   }
 
   create() {
-    // Skip platform picker if user already chose (stored in localStorage)
-    let saved = null;
-    try { saved = localStorage.getItem('scoop-platform'); } catch (e) { /* ok */ }
-    if (saved === 'mobile' || saved === 'desktop') {
-      this.scene.start('MenuScene');
-    } else {
-      this.scene.start('PlatformScene');
-    }
+    // Plattformen väljs automatiskt i main.js; den kan bytas från menyn.
+    this.scene.start('MenuScene');
   }
 }

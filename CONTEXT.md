@@ -15,8 +15,17 @@ https://the-scoop-game.web.app — UI-språk: **svenska**.
 - `firebase.json` site = `the-scoop-game`; `.firebaserc` projekt =
   `roguereporter-game` (delat Firebase-projekt med originalet — bara siten skiljer;
   deploy av det ena rör inte det andra).
-- Dubbelplattform: desktop 960×600 / mobil 540×960 (väljare i början, sparas som
-  `scoop-platform`).
+- Dubbelplattform: desktop 960×600 / mobil 540×960. Väljs automatiskt vid första
+  besöket i `main.js` (pekskärm i stående läge eller smal skärm = mobil), sparas som
+  `scoop-platform`. Byte i menyn (och i `PlatformScene`, som inte längre startas
+  automatiskt) sparar och **laddar om sidan** — layouten byggs bara vid start.
+- Felgräns: `main.js` lyssnar på `error`/`unhandledrejection` och visar `#crash`
+  i `index.html` (knapp som laddar om; Fortsätt i menyn tar spelaren tillbaka till kartan).
+- Tangentbord: `src/engine/KeyboardNav.js` ger Tab/Shift+Tab-fokus och Enter/mellanslag
+  på alla klickbara objekt i den översta scenen (skickar pointerdown/pointerup).
+  I intervjuer dessutom 1–9 = spela kort, E = avsluta tur, ←/→ = byt mål.
+- Skärmskakning stängs av vid `prefers-reduced-motion`.
+- Mobil hand: korten krymps (min 84 px) så att upp till sex ryms utan överlapp.
 
 ## Struktur
 
@@ -32,7 +41,8 @@ https://the-scoop-game.web.app — UI-språk: **svenska**.
 | `src/engine/CardEffects.js` | Effektupplösning (pressure→Guarded→Sympathy→Composure) |
 | `src/engine/DeckManager.js`, `IntentAI.js`, `MapGenerator.js`, `RelicManager.js`, `StatusManager.js` | Deck, fiend-AI, karta, relics-hooks, statusar |
 | `public/data/` | 7 JSON (kopieras till `docs/data/`) |
-| `src/scenes/BossRewardScene.js` | **Innehåller en latent TDZ-bugg** (`const M = isMobile()` används innan deklarationen, rad ~20 vs ~41) — kraschar om scenen körs. Ingen global felgräns finns (till skillnad från originalet). |
+| `src/scenes/BossRewardScene.js` | Bossbelöning efter akt 1 och 2. (TDZ-buggen med `const M` rättad dec 2026.) |
+| `src/engine/KeyboardNav.js` | Generell tangentbordsnavigering för alla scener |
 
 ## Mekanik (journalistik = kortstrid)
 
@@ -55,8 +65,7 @@ https://the-scoop-game.web.app — UI-språk: **svenska**.
 ## Regler och gotchas
 
 - **Rapport reser sig inte mellan turer** (medveten design, står i HUR MAN SPELAR).
-- `MapGenerator` COLS/ROWS fångas vid import från desktop-SIZES — `setPlatform()`
-  byter bara layout, inte kartans dimensioner.
+- `MapGenerator` läser COLS/ROWS från SIZES vid varje `generate()`.
 - Räknetips: map rader 0–14 + bossrad 15; HUD visar "Floor X/15".
 - save-keys: `the-scoop-save` (run) + `scoop-platform`; rensa inte bara den ena.
 - Inga tester/linter/CI.

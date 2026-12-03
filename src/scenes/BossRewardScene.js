@@ -9,6 +9,7 @@ export default class BossRewardScene extends Phaser.Scene {
   create() {
     this.cameras.main.fadeIn(200, 0, 0, 0);
     const run = RunState.get();
+    const M = isMobile();
 
     this.add.graphics().fillStyle(0x0D0B08, 0.95).fillRect(0, 0, SIZES.W, SIZES.H);
 
@@ -38,7 +39,6 @@ export default class BossRewardScene extends Phaser.Scene {
       else break;
     }
 
-    const M = isMobile();
     const cardW = M ? 160 : 240, gap = M ? 10 : 30;
     const totalW = choices.length * (cardW + gap) - gap;
     const startX = (SIZES.W - totalW) / 2;

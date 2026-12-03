@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { COLORS, SIZES, setPlatform } from './constants.js';
+import { installKeyboardNav } from './engine/KeyboardNav.js';
 
 import BootScene    from './scenes/BootScene.js';
 import PlatformScene from './scenes/PlatformScene.js';
@@ -16,12 +17,17 @@ import VictoryScene from './scenes/VictoryScene.js';
 import GameOverScene    from './scenes/GameOverScene.js';
 
 // Restore saved platform preference
+// Första besöket: välj plattform efter skärmen (pekskärm i stående läge = mobil).
+// Valet sparas och kan bytas i menyn, som då laddar om sidan.
 try {
-  const saved = localStorage.getItem('scoop-platform');
-  if (saved === 'mobile' || saved === 'desktop') {
-    setPlatform(saved);
+  let saved = localStorage.getItem('scoop-platform');
+  if (saved !== 'mobile' && saved !== 'desktop') {
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    saved = (touch && window.innerHeight >= window.innerWidth) || window.innerWidth < 600 ? 'mobile' : 'desktop';
+    localStorage.setItem('scoop-platform', saved);
   }
-} catch (e) { /* ok */ }
+  setPlatform(saved);
+} catch (e) { /* privat läge: datorlayout */ }
 
 const config = {
   type: Phaser.AUTO,
@@ -40,7 +46,16 @@ const config = {
   ],
 };
 
+// Felgräns: ett oväntat fel i en scen ska inte lämna spelaren på svart skärm.
+function visaFel() {
+  const box = document.getElementById('crash');
+  if (box) box.hidden = false;
+}
+window.addEventListener('error', visaFel);
+window.addEventListener('unhandledrejection', visaFel);
+
 document.fonts.ready.then(() => {
   const game = new Phaser.Game(config);
   window.__GAME__ = game; // debug access
+  installKeyboardNav(game);
 });
